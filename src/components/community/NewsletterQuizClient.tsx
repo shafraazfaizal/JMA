@@ -117,7 +117,7 @@ export default function NewsletterQuizClient({
                 .nlq-option:hover { border-color: #0D5C6B; }
                 .nlq-input:focus { border-color: #0D5C6B !important; box-shadow: 0 0 0 3px rgba(13,92,107,0.12); }
                 @media (max-width: 640px) {
-                    .nlq-hero { padding: 6.5rem 1.25rem 2.5rem !important; }
+                    .nlq-hero { padding: 8.25rem 1.25rem 2.5rem !important; }
                     .nlq-body { padding: 1.5rem 1rem 3rem !important; }
                 }
             `}</style>
@@ -223,8 +223,13 @@ export default function NewsletterQuizClient({
                         {/* Questions */}
                         <div style={{ display: "flex", flexDirection: "column", gap: "1rem", marginBottom: "1.25rem" }}>
                             {(questions ?? []).map((q, qi) => (
-                                <fieldset key={q.id} style={{ ...cardStyle, margin: 0, minWidth: 0 }}>
-                                    <legend style={{ padding: 0, marginBottom: "1rem", width: "100%" }}>
+                                <div
+                                    key={q.id}
+                                    role="radiogroup"
+                                    aria-labelledby={`q-label-${q.id}`}
+                                    style={{ ...cardStyle, margin: 0, minWidth: 0 }}
+                                >
+                                    <div id={`q-label-${q.id}`} style={{ marginBottom: "1rem" }}>
                                         <span style={{
                                             display: "block", fontFamily: "var(--font-inter)", fontWeight: 700, fontSize: "0.75rem",
                                             letterSpacing: "0.08em", textTransform: "uppercase", color: "#C9A84C", marginBottom: "0.375rem",
@@ -237,7 +242,7 @@ export default function NewsletterQuizClient({
                                         }}>
                                             {q.question}
                                         </span>
-                                    </legend>
+                                    </div>
                                     <div style={{ display: "flex", flexDirection: "column", gap: "0.5rem" }}>
                                         {q.options.map((opt, oi) => {
                                             const selected = answers[q.id] === opt.value;
@@ -280,7 +285,7 @@ export default function NewsletterQuizClient({
                                             );
                                         })}
                                     </div>
-                                </fieldset>
+                                </div>
                             ))}
                         </div>
 
