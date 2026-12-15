@@ -44,19 +44,26 @@ export async function getQuizBySlug(slug: string): Promise<ServerQuizRow | null>
 }
 
 /** Published quizzes for the /community/quiz hub, newest first. */
+// Never throws: the /community/quiz hub (and the Zoom quiz tab on it) must
+// keep working even if the newsletter quiz data can't be loaded.
 export async function getPublishedQuizzes(limit = 12): Promise<ServerQuizRow[]> {
-    const supabase = createServiceRoleClient();
-    const { data, error } = await supabase
-        .from("newsletter_quizzes")
-        .select(QUIZ_PUBLIC_COLUMNS)
-        .eq("is_published", true)
-        .order("opens_at", { ascending: false })
-        .limit(limit);
-    if (error) {
-        console.error("[newsletter-quiz] getPublishedQuizzes:", error.message);
+    try {
+        const supabase = createServiceRoleClient();
+        const { data, error } = await supabase
+            .from("newsletter_quizzes")
+            .select(QUIZ_PUBLIC_COLUMNS)
+            .eq("is_published", true)
+            .order("opens_at", { ascending: false })
+            .limit(limit);
+        if (error) {
+            console.error("[newsletter-quiz] getPublishedQuizzes:", error.message);
+            return [];
+        }
+        return (data as ServerQuizRow[]) ?? [];
+    } catch (err) {
+        console.error("[newsletter-quiz] getPublishedQuizzes:", err instanceof Error ? err.message : err);
         return [];
     }
-    return (data as ServerQuizRow[]) ?? [];
 }
 
 /**

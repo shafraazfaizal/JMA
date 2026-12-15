@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
     ArrowRight, FileText, CheckCircle, Shield,
@@ -63,13 +63,24 @@ export default function ReportsPage() {
         reason: "",
     });
     const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
+    const [errorMessage, setErrorMessage] = useState("");
+    // Anti-spam: hidden honeypot field + when the form was opened.
+    const [honeypot, setHoneypot] = useState("");
+    const startedAt = useRef(0);
+    useEffect(() => { startedAt.current = Date.now(); }, []);
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
         setStatus("loading");
+        setErrorMessage("");
         try {
-            await submitReportRequest(form);
-            setStatus("success");
+            const res = await submitReportRequest({ ...form, website: honeypot, startedAt: startedAt.current });
+            if (res?.success) {
+                setStatus("success");
+            } else {
+                setErrorMessage(res?.error ?? "");
+                setStatus("error");
+            }
         } catch {
             setStatus("error");
         }
@@ -173,6 +184,12 @@ export default function ReportsPage() {
 
                             <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column" as const, gap: "1.25rem" }}>
 
+                                {/* Honeypot — invisible to people, bots fill it in */}
+                                <div aria-hidden="true" style={{ position: "absolute", left: "-10000px", width: 1, height: 1, overflow: "hidden" }}>
+                                    <label htmlFor="report-website">Website</label>
+                                    <input id="report-website" type="text" tabIndex={-1} autoComplete="off" value={honeypot} onChange={(e) => setHoneypot(e.target.value)} />
+                                </div>
+
                                 {/* Name + Email */}
                                 <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "1rem" }} className="form-row">
                                     <div>
@@ -262,7 +279,7 @@ export default function ReportsPage() {
 
                                 {status === "error" && (
                                     <p style={{ fontFamily: "var(--font-inter)", fontSize: "0.875rem", color: "#EF4444", margin: 0 }}>
-                                        Something went wrong. Please try again or email us at{" "}
+                                        {errorMessage || "Something went wrong."} Please try again or email us at{" "}
                                         <a href="mailto:info@jaffnamuslimuk.org" style={{ color: "#EF4444" }}>info@jaffnamuslimuk.org</a>.
                                     </p>
                                 )}

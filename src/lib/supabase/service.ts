@@ -13,9 +13,16 @@ import { createClient } from "@supabase/supabase-js";
  * and signed URLs.
  */
 export function createServiceRoleClient() {
+    const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+    const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+    if (!url || !key) {
+        throw new Error(
+            "SUPABASE_SERVICE_ROLE_KEY / NEXT_PUBLIC_SUPABASE_URL is not set for this environment (check Vercel > Settings > Environment Variables)."
+        );
+    }
     return createClient(
-        process.env.NEXT_PUBLIC_SUPABASE_URL!,
-        process.env.SUPABASE_SERVICE_ROLE_KEY!,
+        url,
+        key,
         { auth: { persistSession: false, autoRefreshToken: false } }
     );
 }
