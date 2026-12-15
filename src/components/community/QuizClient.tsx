@@ -16,9 +16,12 @@ const emptyForm = {
 export default function QuizClient({
     activeSession,
     latestWinner,
+    headerSlot,
 }: {
     activeSession: DBQuizSession | null;
     latestWinner: DBQuizSession | null;
+    /** Optional content rendered at the bottom of the hero (used for the quiz tabs). */
+    headerSlot?: React.ReactNode;
 }) {
     const [form, setForm] = useState(emptyForm);
     const [formError, setFormError] = useState("");
@@ -83,6 +86,7 @@ export default function QuizClient({
                     <p style={{ fontFamily: "var(--font-inter)", fontSize: "1.0625rem", color: "rgba(255,255,255,0.75)", lineHeight: 1.7, maxWidth: "500px", margin: "0 auto" }}>
                         Test your knowledge, compete with peers, and win prizes every month. Open to all young community members.
                     </p>
+                    {headerSlot}
                 </div>
             </section>
 

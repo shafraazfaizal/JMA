@@ -3,19 +3,23 @@
 
 import { createClient } from "@/lib/supabase/server";
 import { Resend } from "resend";
+import { uploadPrivateFile } from "@/lib/private-files-server";
+import { privateFileHref } from "@/lib/private-files";
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
+// Reference numbers come from an atomic per-year counter in the DB
+// (public.next_project_reference). The old version counted rows with the anon
+// key, but RLS hides project_requests from anon, so it always returned
+// JMA-YYYY-001. If the DB function is ever unavailable we fall back to a
+// time-based reference so a submission is never lost.
 async function generateReference(supabase: Awaited<ReturnType<typeof createClient>>): Promise<string> {
-  const year = new Date().getFullYear();
-  const { count } = await supabase
-    .from("project_requests")
-    .select("*", { count: "exact", head: true })
-    .gte("created_at", `${year}-01-01`)
-    .lte("created_at", `${year}-12-31`);
+  const { data, error } = await supabase.rpc("next_project_reference");
+  if (!error && typeof data === "string" && data.length > 0) return data;
 
-  const next = String((count ?? 0) + 1).padStart(3, "0");
-  return `JMA-${year}-${next}`;
+  console.error("[submitProjectRequest] next_project_reference failed:", error?.message);
+  const year = new Date().getFullYear();
+  return `JMA-${year}-T${Date.now().toString().slice(-6)}`;
 }
 
 export async function submitProjectRequestAction(
@@ -51,15 +55,10 @@ export async function submitProjectRequestAction(
     if (docFile.size > 5 * 1024 * 1024) {
       return { success: false, error: "Document must be under 5MB." };
     }
-    const ext = docFile.name.split(".").pop();
-    const path = `project-requests/${Date.now()}.${ext}`;
-    const { error: uploadError } = await supabase.storage
-      .from("media")
-      .upload(path, docFile, { contentType: "application/pdf" });
-
-    if (!uploadError) {
-      const { data: urlData } = supabase.storage.from("media").getPublicUrl(path);
-      document_url = urlData.publicUrl;
+    try {
+      document_url = await uploadPrivateFile(docFile, "project-requests", title);
+    } catch (err) {
+      console.error("[submitProjectRequest] document upload:", err instanceof Error ? err.message : err);
     }
   }
 
@@ -149,7 +148,7 @@ export async function submitProjectRequestAction(
             <tr style="border-bottom: 1px solid #F3F4F6;"><td style="padding: 10px 0; color: #6B7280;">Applicant</td><td style="padding: 10px 0;">${applicant_name} (${relationship})</td></tr>
             <tr style="border-bottom: 1px solid #F3F4F6;"><td style="padding: 10px 0; color: #6B7280;">Email</td><td style="padding: 10px 0;">${applicant_email}</td></tr>
             <tr style="border-bottom: 1px solid #F3F4F6;"><td style="padding: 10px 0; color: #6B7280;">Phone</td><td style="padding: 10px 0;">${applicant_phone}</td></tr>
-            ${document_url ? `<tr style="border-bottom: 1px solid #F3F4F6;"><td style="padding: 10px 0; color: #6B7280;">Document</td><td style="padding: 10px 0;"><a href="${document_url}" style="color: #0D5C6B;">View uploaded document</a></td></tr>` : ""}
+            ${document_url ? `<tr style="border-bottom: 1px solid #F3F4F6;"><td style="padding: 10px 0; color: #6B7280;">Document</td><td style="padding: 10px 0;"><a href="${privateFileHref(document_url, true)}" style="color: #0D5C6B;">View uploaded document (admin login required)</a></td></tr>` : ""}
           </table>
           <div style="margin-top: 20px; padding: 16px; background: #F9FAFB; border-radius: 8px;">
             <p style="margin: 0 0 8px; font-weight: 600; font-size: 14px;">Full Description</p>

@@ -3,6 +3,8 @@
 
 import { createClient } from "@/lib/supabase/server";
 import { Resend } from "resend";
+import { uploadPrivateFile } from "@/lib/private-files-server";
+import { privateFileHref } from "@/lib/private-files";
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
@@ -33,20 +35,14 @@ export async function submitBankTransferAction(
         return { success: false, error: "Receipt must be under 5MB." };
     }
 
-    // Upload receipt to Supabase storage
-    const ext = receipt.name.split(".").pop();
-    const path = `donations/receipts/${Date.now()}-${full_name.replace(/\s+/g, "-")}.${ext}`;
-    const { error: uploadError } = await supabase.storage
-        .from("media")
-        .upload(path, receipt, { contentType: receipt.type });
-
-    if (uploadError) {
-        console.error("[donate] receipt upload:", uploadError.message);
+    // Upload receipt to the PRIVATE bucket (bank receipts must not be public)
+    let receipt_url: string;
+    try {
+        receipt_url = await uploadPrivateFile(receipt, "donations/receipts", full_name);
+    } catch (err) {
+        console.error("[donate] receipt upload:", err instanceof Error ? err.message : err);
         return { success: false, error: "Failed to upload receipt. Please try again." };
     }
-
-    const { data: urlData } = supabase.storage.from("media").getPublicUrl(path);
-    const receipt_url = urlData.publicUrl;
 
     // Save to donations table
     const { error: dbError } = await supabase.from("donations").insert({
@@ -134,7 +130,7 @@ export async function submitBankTransferAction(
             <tr style="border-bottom: 1px solid #F3F4F6;"><td style="padding: 10px 0; color: #6B7280;">Payment Ref</td><td style="padding: 10px 0; font-weight: 600;">${payment_ref}</td></tr>
             <tr style="border-bottom: 1px solid #F3F4F6;"><td style="padding: 10px 0; color: #6B7280;">Gift Aid</td><td style="padding: 10px 0;">${gift_aid ? `Yes — claim £${giftAidBonus.toFixed(2)} from HMRC` : "No"}</td></tr>
             ${is_dedication ? `<tr style="border-bottom: 1px solid #F3F4F6;"><td style="padding: 10px 0; color: #6B7280;">${dedication_type}</td><td style="padding: 10px 0;">${dedication_name}${dedication_message ? ` — "${dedication_message}"` : ""}</td></tr>` : ""}
-            <tr><td style="padding: 10px 0; color: #6B7280;">Receipt</td><td style="padding: 10px 0;"><a href="${receipt_url}" style="color: #0D5C6B; font-weight: 600;">View uploaded receipt →</a></td></tr>
+            <tr><td style="padding: 10px 0; color: #6B7280;">Receipt</td><td style="padding: 10px 0;"><a href="${privateFileHref(receipt_url, true)}" style="color: #0D5C6B; font-weight: 600;">View uploaded receipt (admin login required) →</a></td></tr>
           </table>
           <p style="margin-top: 20px; font-size: 13px; color: #6B7280;">Please verify this transfer in your bank statement and update the donation status in the <a href="https://jaffnamuslimuk.org/admin" style="color: #0D5C6B;">admin dashboard</a>.</p>
         </div>

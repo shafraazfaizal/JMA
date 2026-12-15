@@ -220,7 +220,7 @@ export default function BlogPostForm({ post }: { post?: DBBlogPost }) {
                             onFocus={onFocusBorder}
                             onBlur={onBlurBorder}
                         />
-                        {isEdit && <AdminFieldHint>URL: jaffnamuslims.org.uk/blog/{post.slug}</AdminFieldHint>}
+                        {isEdit && <AdminFieldHint>URL: jaffnamuslimuk.org/blog/{post.slug}</AdminFieldHint>}
                     </div>
 
                     {/* Category */}

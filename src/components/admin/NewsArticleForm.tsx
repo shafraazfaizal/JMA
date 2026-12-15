@@ -104,7 +104,7 @@ export default function NewsArticleForm({ article }: { article?: DBNewsArticle }
                         onFocus={onFocusBorder}
                         onBlur={onBlurBorder}
                     />
-                    {isEdit && <AdminFieldHint>URL: jaffnamuslims.org.uk/news/{article.slug}</AdminFieldHint>}
+                    {isEdit && <AdminFieldHint>URL: jaffnamuslimuk.org/news/{article.slug}</AdminFieldHint>}
                 </div>
 
                 {/* Category */}

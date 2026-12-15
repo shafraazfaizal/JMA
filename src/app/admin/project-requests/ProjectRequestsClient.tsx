@@ -7,6 +7,7 @@ import {
     FileText, Mail, Phone, ExternalLink, Trash2,
 } from "lucide-react";
 import { updateProjectRequestStatusAction, deleteProjectRequestAction } from "./actions";
+import { privateFileHref } from "@/lib/private-files";
 
 type Status = "pending" | "under_review" | "approved" | "declined";
 
@@ -175,7 +176,7 @@ function RequestCard({ req, onStatusChange, onDelete }: {
                             </div>
 
                             {req.document_url && (
-                                <a href={req.document_url} target="_blank" rel="noopener noreferrer" style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem", padding: "0.625rem 1rem", borderRadius: "0.5rem", border: "1.5px solid #E5E7EB", fontFamily: "var(--font-inter)", fontWeight: 600, fontSize: "0.8125rem", color: "#0D5C6B", textDecoration: "none" }}>
+                                <a href={privateFileHref(req.document_url)} target="_blank" rel="noopener noreferrer" style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem", padding: "0.625rem 1rem", borderRadius: "0.5rem", border: "1.5px solid #E5E7EB", fontFamily: "var(--font-inter)", fontWeight: 600, fontSize: "0.8125rem", color: "#0D5C6B", textDecoration: "none" }}>
                                     <FileText size={14} aria-hidden="true" /> View Document <ExternalLink size={12} aria-hidden="true" />
                                 </a>
                             )}

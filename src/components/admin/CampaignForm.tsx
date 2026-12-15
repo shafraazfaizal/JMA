@@ -68,7 +68,7 @@ export default function CampaignForm({ campaign }: { campaign?: DBCampaign }) {
                         onBlur={onBlurBorder}
                     />
                     {isEdit && (
-                        <AdminFieldHint>URL: jaffnamuslims.org.uk/campaigns/{campaign.slug}</AdminFieldHint>
+                        <AdminFieldHint>URL: jaffnamuslimuk.org/campaigns/{campaign.slug}</AdminFieldHint>
                     )}
                 </div>
 

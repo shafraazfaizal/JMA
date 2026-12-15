@@ -277,7 +277,7 @@ export function KHApplicationPDF({
 
             {/* Footer */}
             <View style={s.footer} fixed>
-                <Text style={s.footerText}>JMA Kardhal Hasana · jaffnamuslims.org.uk</Text>
+                <Text style={s.footerText}>JMA Kardhal Hasana · jaffnamuslimuk.org</Text>
                 <Text style={s.footerText}>Generated: {today}</Text>
             </View>
 

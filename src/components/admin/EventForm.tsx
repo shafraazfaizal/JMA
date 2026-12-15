@@ -67,7 +67,7 @@ export default function EventForm({ event }: { event?: DBEvent }) {
                         onFocus={onFocusBorder}
                         onBlur={onBlurBorder}
                     />
-                    {isEdit && <AdminFieldHint>URL: jaffnamuslims.org.uk/events/{event.slug}</AdminFieldHint>}
+                    {isEdit && <AdminFieldHint>URL: jaffnamuslimuk.org/events/{event.slug}</AdminFieldHint>}
                 </div>
 
                 {/* Description */}

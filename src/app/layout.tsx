@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_GB",
-    url: process.env.NEXT_PUBLIC_SITE_URL || "https://jaffnamuslims.org.uk",
+    url: process.env.NEXT_PUBLIC_SITE_URL || "https://jaffnamuslimuk.org",
     siteName: "Jaffna Muslim Association",
     title: "Jaffna Muslim Association — UK Registered Charity",
     description: "Serving humanity, one life at a time.",

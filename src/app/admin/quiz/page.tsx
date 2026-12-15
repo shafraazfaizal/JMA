@@ -1,6 +1,7 @@
 // src/app/admin/quiz/page.tsx
 import { getAllQuizSessions, getRegistrationsForMonth } from "@/lib/admin/quiz";
 import AdminQuizClient from "@/components/admin/AdminQuizClient";
+import AdminQuizTabs from "@/components/admin/AdminQuizTabs";
 
 export default async function AdminQuizPage() {
     const sessions = await getAllQuizSessions();
@@ -12,6 +13,7 @@ export default async function AdminQuizPage() {
 
     return (
         <div>
+            <AdminQuizTabs active="zoom" />
             <div style={{ marginBottom: "2rem" }}>
                 <h1 style={{ fontFamily: "var(--font-jakarta)", fontWeight: 800, fontSize: "1.625rem", color: "#111827", marginBottom: "0.375rem" }}>
                     Monthly Quiz

@@ -13,7 +13,7 @@ async function sendEmail(pdfBuffer: Buffer, data: KHFormData) {
     const resend = new Resend(process.env.RESEND_API_KEY);
 
     await resend.emails.send({
-        from: "JMA Website <noreply@jaffnamuslims.org.uk>",
+        from: "JMA Website <noreply@jaffnamuslimuk.org>",
         to: ["kh@jaffnamuslimuk.org"],
         subject: `New Khardal Hasana Registration — ${data.firstName} ${data.lastName}`,
         html: `
