@@ -36,6 +36,7 @@ export default async function EditNewsletterQuizPage({ params }: { params: Promi
                     closes_at_local: utcISOToLondonLocal(quiz.closes_at),
                     is_published: quiz.is_published,
                     reveal_answers: quiz.reveal_answers,
+                    show_homepage_promo: quiz.show_homepage_promo !== false,
                     questions: questions.map((q) => ({
                         id: q.id,
                         question: q.question,

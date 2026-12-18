@@ -31,6 +31,7 @@ export interface NewsletterQuizFormInitial {
     closes_at_local: string;
     is_published: boolean;
     reveal_answers: boolean;
+    show_homepage_promo: boolean;
     questions: { id: string; question: string; options: string[]; correct_index: number; explanation: string }[];
 }
 
@@ -80,6 +81,7 @@ export default function NewsletterQuizForm({
     const [closesTouched, setClosesTouched] = useState(isEdit);
     const [isPublished, setIsPublished] = useState(initial?.is_published ?? false);
     const [revealAnswers, setRevealAnswers] = useState(initial?.reveal_answers ?? false);
+    const [showHomepagePromo, setShowHomepagePromo] = useState(initial?.show_homepage_promo ?? true);
     const [questions, setQuestions] = useState<EditorQuestion[]>(
         initial?.questions.map((q) => ({ ...q, key: q.id })) ?? [
             { key: "new-0", question: "", options: ["", "", ""], correct_index: 0, explanation: "" },
@@ -119,7 +121,7 @@ export default function NewsletterQuizForm({
         const payload: NewsletterQuizInput = {
             title, issue_label: issueLabel, next_issue_label: nextIssueLabel, slug, intro,
             opens_at_local: opensAt, closes_at_local: closesAt,
-            is_published: isPublished, reveal_answers: revealAnswers,
+            is_published: isPublished, reveal_answers: revealAnswers, show_homepage_promo: showHomepagePromo,
             questions: questions.map((q) => ({
                 id: q.id, question: q.question, options: q.options,
                 correct_index: q.correct_index, explanation: q.explanation,
@@ -208,6 +210,7 @@ export default function NewsletterQuizForm({
                 <div style={{ gridColumn: "1 / -1", display: "flex", flexDirection: "column", gap: "0.875rem", paddingTop: "0.25rem" }}>
                     <Toggle checked={isPublished} onChange={setIsPublished} label="Published" hint="When off, only logged-in admins can preview the quiz page." />
                     <Toggle checked={revealAnswers} onChange={setRevealAnswers} label="Reveal answers after close" hint="Shows the correct answers and explanations on the quiz page once it has closed." />
+                    <Toggle checked={showHomepagePromo} onChange={setShowHomepagePromo} label="Show on homepage" hint="While the quiz is open: pins it to the top of the hero highlights and shows the slide-in “Read & Win” card." />
                 </div>
             </div>
 

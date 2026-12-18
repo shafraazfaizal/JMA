@@ -43,7 +43,7 @@ export default function CampaignBanner({ campaign }: CampaignBannerProps) {
     const progress = calcProgress(campaign.raised, campaign.goal);
 
     return (
-        <section style={{ backgroundColor: "#0D5C6B", padding: "1.5rem" }}>
+        <section data-promo-avoid="" style={{ backgroundColor: "#0D5C6B", padding: "1.5rem" }}>
             <div
                 style={{
                     maxWidth: "80rem", margin: "0 auto",

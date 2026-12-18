@@ -43,6 +43,7 @@ export default function DonationSection() {
 
     return (
         <section
+            data-promo-avoid=""
             style={{
                 backgroundColor: "#ffffff",
                 padding: "5rem 1.5rem",

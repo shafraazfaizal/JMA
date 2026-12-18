@@ -158,7 +158,7 @@ export default function CampaignsSection({ campaigns }: CampaignsSectionProps) {
     const displayed = campaigns.length > 0 ? campaigns.slice(0, 3) : PLACEHOLDER_CAMPAIGNS;
 
     return (
-        <section style={{ backgroundColor: "#F9FAFB", padding: "5rem 1.5rem" }}>
+        <section data-promo-avoid="" style={{ backgroundColor: "#F9FAFB", padding: "5rem 1.5rem" }}>
             <div style={{ maxWidth: "80rem", margin: "0 auto" }}>
 
                 <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", flexWrap: "wrap" as const, gap: "1rem", marginBottom: "3rem" }}>

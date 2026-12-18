@@ -6,6 +6,7 @@ import {
     BookOpen, Clock, Lock, CheckCircle2, AlertCircle, Award, Eye, ArrowRight,
 } from "lucide-react";
 import { submitNewsletterQuizAction } from "@/app/community/quiz/newsletter/actions";
+import { markQuizTaken } from "@/lib/newsletter-quiz/promo-storage";
 import type {
     NewsletterQuizState,
     NewsletterQuizSubmitResult,
@@ -99,9 +100,11 @@ export default function NewsletterQuizClient({
                 website: form.website,
             });
             if (res.success) {
+                markQuizTaken(quiz.slug);
                 setResult(res);
                 window.scrollTo({ top: 0, behavior: "smooth" });
             } else if (res.alreadyTaken) {
+                markQuizTaken(quiz.slug);
                 setAlreadyTaken(true);
                 window.scrollTo({ top: 0, behavior: "smooth" });
             } else {

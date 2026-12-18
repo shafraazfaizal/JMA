@@ -21,16 +21,19 @@ import { getAllNewsArticles } from "@/lib/admin/news";
 import { getAllEvents } from "@/lib/admin/events";
 import { getAllCampaigns } from "@/lib/admin/campaigns";
 import { getFeaturedMedia } from "@/lib/admin/featured-media";
+import { getOpenQuizPromo } from "@/lib/newsletter-quiz/promo";
+import QuizPromoCard from "@/components/home/QuizPromoCard";
 
 export const revalidate = 60;
 
 export default async function HomePage() {
-    const [announcements, articles, events, campaigns, featuredMedia] = await Promise.all([
+    const [announcements, articles, events, campaigns, featuredMedia, quizPromo] = await Promise.all([
         getAnnouncementFeed(),
         getAllNewsArticles(),
         getAllEvents(),
         getAllCampaigns(),
         getFeaturedMedia(),
+        getOpenQuizPromo(), // never throws; null when no quiz is open
     ]);
 
     const activeCampaigns = campaigns.filter(
@@ -63,6 +66,9 @@ export default async function HomePage() {
                 <NewsEventsSection articles={articles} events={events} />
                 <NewsletterStrip />
             </main>
+
+            {/* Slide-in "Read & Win" card — only while a newsletter quiz is open */}
+            {quizPromo && <QuizPromoCard quiz={quizPromo} />}
         </>
     );
 }

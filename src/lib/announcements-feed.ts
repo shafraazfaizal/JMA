@@ -6,8 +6,9 @@
 
 import { createClient } from "@/lib/supabase/server";
 import type { DBHeroAnnouncement } from "@/types/announcement-types";
+import { getOpenQuizPromo } from "@/lib/newsletter-quiz/promo";
 
-export type FeedType = "manual" | "news" | "blog" | "campaign" | "urgent" | "event";
+export type FeedType = "manual" | "news" | "blog" | "campaign" | "urgent" | "event" | "quiz";
 
 export interface FeedAnnouncement extends DBHeroAnnouncement {
     feed_type: FeedType;
@@ -41,6 +42,7 @@ export async function getAnnouncementFeed(): Promise<FeedAnnouncement[]> {
         { data: latestBlog },
         { data: latestCampaign },
         { data: upcomingEvents },
+        quizPromo,
     ] = await Promise.all([
         supabase
             .from("hero_announcements")
@@ -77,6 +79,9 @@ export async function getAnnouncementFeed(): Promise<FeedAnnouncement[]> {
             .lte("event_date", new Date(Date.now() + 60 * 24 * 60 * 60 * 1000).toISOString())
             .order("event_date", { ascending: true })
             .limit(1),
+
+        // Open newsletter quiz (never throws — returns null on any problem)
+        getOpenQuizPromo(),
     ]);
 
     // Manual announcements first — tagged as "manual"
@@ -84,6 +89,18 @@ export async function getAnnouncementFeed(): Promise<FeedAnnouncement[]> {
         ...a,
         feed_type: "manual" as FeedType,
     }));
+
+    // Open newsletter quiz — pinned to the very top while it's open.
+    // Appears and disappears on its own from the quiz's open/close times.
+    if (quizPromo) {
+        feed.unshift(makeAuto(
+            `auto-quiz-${quizPromo.slug}`,
+            `The ${quizPromo.issue_label} newsletter quiz is open — get full marks and see your name in the ${quizPromo.next_issue_label} issue`,
+            `/community/quiz/newsletter/${quizPromo.slug}`,
+            0,
+            "quiz"
+        ));
+    }
 
     let autoOrder = 100;
 

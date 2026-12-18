@@ -92,6 +92,7 @@ interface CleanQuiz {
         closes_at: string;
         is_published: boolean;
         reveal_answers: boolean;
+        show_homepage_promo: boolean;
     };
     questions: { id?: string; question: string; options: string[]; correct_index: number; explanation: string | null }[];
 }
@@ -145,6 +146,7 @@ function validate(input: NewsletterQuizInput): CleanQuiz {
             opens_at, closes_at,
             is_published: !!input.is_published,
             reveal_answers: !!input.reveal_answers,
+            show_homepage_promo: input.show_homepage_promo !== false,
         },
         questions,
     };

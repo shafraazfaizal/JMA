@@ -12,6 +12,7 @@ export interface DBNewsletterQuiz {
     closes_at: string;  // ISO (UTC)
     is_published: boolean;
     reveal_answers: boolean;
+    show_homepage_promo?: boolean; // added 2026-12-18 (optional until the SQL is run)
     created_at: string;
     updated_at: string;
 }
@@ -106,5 +107,6 @@ export interface NewsletterQuizInput {
     closes_at_local: string; // "YYYY-MM-DDTHH:mm" in Europe/London
     is_published: boolean;
     reveal_answers: boolean;
+    show_homepage_promo: boolean;
     questions: NewsletterQuizQuestionInput[];
 }

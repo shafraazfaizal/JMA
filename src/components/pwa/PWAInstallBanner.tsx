@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { setPwaBannerOpen } from "@/lib/newsletter-quiz/promo-storage";
 
 interface BeforeInstallPromptEvent extends Event {
     prompt: () => Promise<void>;
@@ -42,6 +43,12 @@ export default function PWAInstallBanner() {
         window.addEventListener("beforeinstallprompt", handler);
         return () => window.removeEventListener("beforeinstallprompt", handler);
     }, []);
+
+    // Tell other bottom prompts (the homepage quiz card) whether this banner is showing.
+    useEffect(() => {
+        setPwaBannerOpen(state !== "hidden");
+        return () => setPwaBannerOpen(false);
+    }, [state]);
 
     const dismiss = () => {
         setState("hidden");

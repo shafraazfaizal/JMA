@@ -8,7 +8,7 @@ import {
     CheckCircle, Calendar, Users, FolderOpen,
     CalendarDays, HandHeart, GraduationCap, Network, Shield,
     Megaphone, Newspaper, PenSquare, Flag, AlertTriangle,
-    ArrowRight, ChevronLeft, ChevronRight, Play, ImageIcon, X,
+    ArrowRight, ChevronLeft, ChevronRight, Play, ImageIcon, X, BookOpen,
 } from "lucide-react";
 import CountUp from "@/components/ui/CountUp";
 import type { FeedAnnouncement } from "@/lib/announcements-feed";
@@ -29,7 +29,7 @@ const pillars = [
     { icon: Shield, label: "Governance, Meetings & Compliance" },
 ];
 
-type FeedType = "manual" | "news" | "blog" | "campaign" | "urgent" | "event";
+type FeedType = "manual" | "news" | "blog" | "campaign" | "urgent" | "event" | "quiz";
 
 const feedIcons: Record<FeedType, { icon: typeof Megaphone; colour: string; label: string }> = {
     manual: { icon: Megaphone, colour: "#C9A84C", label: "Announcement" },
@@ -38,6 +38,7 @@ const feedIcons: Record<FeedType, { icon: typeof Megaphone; colour: string; labe
     campaign: { icon: Flag, colour: "#34D399", label: "New Campaign" },
     urgent: { icon: AlertTriangle, colour: "#F87171", label: "Urgent Appeal" },
     event: { icon: CalendarDays, colour: "#FBBF24", label: "Upcoming Event" },
+    quiz: { icon: BookOpen, colour: "#5EEAD4", label: "Read & Win" },
 };
 
 // ── YouTube modal lightbox ────────────────────────────────────────────────────
@@ -494,7 +495,7 @@ function AnnouncementStrip({ announcements }: { announcements: FeedAnnouncement[
                             fontFamily: "var(--font-inter)", fontWeight: 600,
                             fontSize: "0.8rem", color: iconColour,
                         }}>
-                            Read more <ArrowRight size={12} aria-hidden="true" />
+                            {feedType === "quiz" ? "Take the quiz" : "Read more"} <ArrowRight size={12} aria-hidden="true" />
                         </span>
                     </Link>
                 ) : (
