@@ -2,6 +2,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { escapeHtml } from "@/lib/spam-guard";
 import { Resend } from "resend";
 import {
   createQuizRegistration,
@@ -50,9 +51,9 @@ export async function registerForQuizAction(data: {
             <p style="color: rgba(255,255,255,0.65); margin: 0; font-size: 14px;">JMA Monthly Quiz — ${session.title}</p>
           </div>
           <div style="background: #ffffff; padding: 32px 24px; border: 1px solid #E5E7EB; border-top: none; border-radius: 0 0 8px 8px;">
-            <p style="margin: 0 0 16px; color: #374151; line-height: 1.6;">Assalamu Alaikum ${data.parent_name},</p>
+            <p style="margin: 0 0 16px; color: #374151; line-height: 1.6;">Assalamu Alaikum ${escapeHtml(String(data.parent_name ?? ""))},</p>
             <p style="margin: 0 0 16px; color: #374151; line-height: 1.6;">
-              Jazakallahu Khayran for registering <strong>${data.child_name}</strong> for the JMA Monthly Quiz! We're excited to have them participate Insha Allah.
+              Jazakallahu Khayran for registering <strong>${escapeHtml(String(data.child_name ?? ""))}</strong> for the JMA Monthly Quiz! We're excited to have them participate Insha Allah.
             </p>
             <div style="background: #F9FAFB; border-radius: 8px; border-left: 3px solid #C9A84C; padding: 16px; margin: 24px 0;">
               <table style="width: 100%; border-collapse: collapse;">
@@ -76,7 +77,7 @@ export async function registerForQuizAction(data: {
               </table>
             </div>
             <p style="margin: 0 0 16px; color: #374151; line-height: 1.6;">
-              We will send you the Zoom link 24–48 hours before the quiz. Please make sure to keep an eye on this inbox. May Allah grant ${data.child_name} success!
+              We will send you the Zoom link 24–48 hours before the quiz. Please make sure to keep an eye on this inbox. May Allah grant ${escapeHtml(String(data.child_name ?? ""))} success!
             </p>
             <p style="margin: 0 0 4px; color: #374151;">Wassalamu Alaikum,</p>
             <p style="margin: 0; font-weight: 600; color: #111827;">JMA UK Team</p>
@@ -100,8 +101,8 @@ export async function registerForQuizAction(data: {
             <h2 style="color: #ffffff; margin: 0; font-size: 16px;">New Quiz Registration</h2>
           </div>
           <div style="background: #ffffff; padding: 20px 24px; border: 1px solid #E5E7EB; border-top: none; border-radius: 0 0 8px 8px;">
-            <p style="margin: 0 0 8px; font-size: 15px; color: #111827;"><strong>${data.child_name}</strong> (${data.age_group}) has registered for <strong>${session.title}</strong>.</p>
-            <p style="margin: 0 0 4px; font-size: 13px; color: #6B7280;">Parent: ${data.parent_name} · ${data.parent_email}${data.parent_phone ? ` · ${data.parent_phone}` : ""}</p>
+            <p style="margin: 0 0 8px; font-size: 15px; color: #111827;"><strong>${escapeHtml(String(data.child_name ?? ""))}</strong> (${escapeHtml(String(data.age_group ?? ""))}) has registered for <strong>${session.title}</strong>.</p>
+            <p style="margin: 0 0 4px; font-size: 13px; color: #6B7280;">Parent: ${escapeHtml(String(data.parent_name ?? ""))} · ${escapeHtml(String(data.parent_email ?? ""))}${data.parent_phone ? ` · ${escapeHtml(String(data.parent_phone ?? ""))}` : ""}</p>
             <p style="margin: 12px 0 0; font-size: 13px; color: #9CA3AF;">View all registrants in the <a href="https://jaffnamuslimuk.org/admin/quiz" style="color: #0D5C6B;">admin dashboard</a>.</p>
           </div>
         </div>
@@ -206,9 +207,9 @@ export async function sendQuizLinkAction(
                 <p style="color: rgba(255,255,255,0.65); margin: 0; font-size: 14px;">${sessionData?.title ?? "JMA Monthly Quiz"}</p>
               </div>
               <div style="background: #ffffff; padding: 32px 24px; border: 1px solid #E5E7EB; border-top: none; border-radius: 0 0 8px 8px;">
-                <p style="margin: 0 0 16px; color: #374151; line-height: 1.6;">Assalamu Alaikum ${r.parent_name},</p>
+                <p style="margin: 0 0 16px; color: #374151; line-height: 1.6;">Assalamu Alaikum ${escapeHtml(String(r.parent_name ?? ""))},</p>
                 <p style="margin: 0 0 16px; color: #374151; line-height: 1.6;">
-                  The quiz is almost here! Here is the Zoom link for <strong>${r.child_name}</strong> to join Insha Allah
+                  The quiz is almost here! Here is the Zoom link for <strong>${escapeHtml(String(r.child_name ?? ""))}</strong> to join Insha Allah
                 </p>
                 <div style="text-align: center; margin: 28px 0;">
                   <a href="${zoomLink}" style="display: inline-block; background: #C9A84C; color: #ffffff; font-weight: 700; font-size: 15px; padding: 14px 32px; border-radius: 8px; text-decoration: none;">
@@ -223,7 +224,7 @@ export async function sendQuizLinkAction(
                   </p>
                 </div>
                 <p style="margin: 0 0 16px; color: #374151; line-height: 1.6;">
-                  May Allah bless ${r.child_name} and grant them success. We look forward to seeing them!
+                  May Allah bless ${escapeHtml(String(r.child_name ?? ""))} and grant them success. We look forward to seeing them!
                 </p>
                 <p style="margin: 0 0 4px; color: #374151;">Wassalamu Alaikum,</p>
                 <p style="margin: 0; font-weight: 600; color: #111827;">JMA UK Team</p>

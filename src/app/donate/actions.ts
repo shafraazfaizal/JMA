@@ -2,6 +2,7 @@
 "use server";
 
 import { createClient } from "@/lib/supabase/server";
+import { escapeHtml } from "@/lib/spam-guard";
 import { Resend } from "resend";
 import { uploadPrivateFile } from "@/lib/private-files-server";
 import { privateFileHref } from "@/lib/private-files";
@@ -83,7 +84,7 @@ export async function submitBankTransferAction(
           <p style="color: rgba(255,255,255,0.65); margin: 0; font-size: 14px;">Jaffna Muslim Association UK</p>
         </div>
         <div style="background: #ffffff; padding: 32px 24px; border: 1px solid #E5E7EB; border-top: none; border-radius: 0 0 8px 8px;">
-          <p style="margin: 0 0 16px; color: #374151; line-height: 1.6;">Dear ${full_name},</p>
+          <p style="margin: 0 0 16px; color: #374151; line-height: 1.6;">Dear ${escapeHtml(String(full_name ?? ""))},</p>
           <p style="margin: 0 0 16px; color: #374151; line-height: 1.6;">
             We have received your bank transfer and uploaded receipt. Our team will verify your payment and confirm within 24–48 hours. May Allah accept your donation and reward you abundantly.
           </p>
@@ -91,11 +92,11 @@ export async function submitBankTransferAction(
             <p style="margin: 0 0 12px; font-weight: 700; font-size: 14px; color: #111827;">Donation Summary</p>
             <table style="width: 100%; border-collapse: collapse; font-size: 14px; color: #374151;">
               <tr><td style="padding: 6px 0; color: #6B7280; width: 45%;">Amount</td><td style="padding: 6px 0; font-weight: 700; color: #0D5C6B; font-size: 18px;">${formattedAmount}</td></tr>
-              <tr><td style="padding: 6px 0; color: #6B7280;">Donation Type</td><td style="padding: 6px 0;">${donation_type}</td></tr>
-              <tr><td style="padding: 6px 0; color: #6B7280;">Campaign</td><td style="padding: 6px 0;">${campaign}</td></tr>
-              <tr><td style="padding: 6px 0; color: #6B7280;">Payment Reference</td><td style="padding: 6px 0; font-weight: 600;">${payment_ref}</td></tr>
+              <tr><td style="padding: 6px 0; color: #6B7280;">Donation Type</td><td style="padding: 6px 0;">${escapeHtml(String(donation_type ?? ""))}</td></tr>
+              <tr><td style="padding: 6px 0; color: #6B7280;">Campaign</td><td style="padding: 6px 0;">${escapeHtml(String(campaign ?? ""))}</td></tr>
+              <tr><td style="padding: 6px 0; color: #6B7280;">Payment Reference</td><td style="padding: 6px 0; font-weight: 600;">${escapeHtml(String(payment_ref ?? ""))}</td></tr>
               ${gift_aid ? `<tr><td style="padding: 6px 0; color: #6B7280;">Gift Aid</td><td style="padding: 6px 0; color: #15803D; font-weight: 600;">+£${giftAidBonus.toFixed(2)} will be reclaimed by JMA</td></tr>` : ""}
-              ${is_dedication ? `<tr><td style="padding: 6px 0; color: #6B7280;">${dedication_type}</td><td style="padding: 6px 0;">${dedication_name}</td></tr>` : ""}
+              ${is_dedication ? `<tr><td style="padding: 6px 0; color: #6B7280;">${escapeHtml(String(dedication_type ?? ""))}</td><td style="padding: 6px 0;">${escapeHtml(String(dedication_name ?? ""))}</td></tr>` : ""}
             </table>
           </div>
           <p style="margin: 0; font-size: 13px; color: #9CA3AF; line-height: 1.6;">
@@ -120,16 +121,16 @@ export async function submitBankTransferAction(
         </div>
         <div style="background: #ffffff; padding: 24px; border: 1px solid #E5E7EB; border-top: none; border-radius: 0 0 8px 8px;">
           <table style="width: 100%; border-collapse: collapse; font-size: 14px;">
-            <tr style="border-bottom: 1px solid #F3F4F6;"><td style="padding: 10px 0; color: #6B7280; width: 35%;">Donor</td><td style="padding: 10px 0; font-weight: 700;">${full_name}</td></tr>
-            <tr style="border-bottom: 1px solid #F3F4F6;"><td style="padding: 10px 0; color: #6B7280;">Email</td><td style="padding: 10px 0;"><a href="mailto:${email}" style="color: #0D5C6B;">${email}</a></td></tr>
-            ${phone ? `<tr style="border-bottom: 1px solid #F3F4F6;"><td style="padding: 10px 0; color: #6B7280;">Phone</td><td style="padding: 10px 0;">${phone}</td></tr>` : ""}
+            <tr style="border-bottom: 1px solid #F3F4F6;"><td style="padding: 10px 0; color: #6B7280; width: 35%;">Donor</td><td style="padding: 10px 0; font-weight: 700;">${escapeHtml(String(full_name ?? ""))}</td></tr>
+            <tr style="border-bottom: 1px solid #F3F4F6;"><td style="padding: 10px 0; color: #6B7280;">Email</td><td style="padding: 10px 0;"><a href="mailto:${escapeHtml(String(email ?? ""))}" style="color: #0D5C6B;">${escapeHtml(String(email ?? ""))}</a></td></tr>
+            ${phone ? `<tr style="border-bottom: 1px solid #F3F4F6;"><td style="padding: 10px 0; color: #6B7280;">Phone</td><td style="padding: 10px 0;">${escapeHtml(String(phone ?? ""))}</td></tr>` : ""}
             <tr style="border-bottom: 1px solid #F3F4F6;"><td style="padding: 10px 0; color: #6B7280;">Amount</td><td style="padding: 10px 0; font-weight: 700; font-size: 18px; color: #0D5C6B;">${formattedAmount}</td></tr>
-            <tr style="border-bottom: 1px solid #F3F4F6;"><td style="padding: 10px 0; color: #6B7280;">Type</td><td style="padding: 10px 0;">${donation_type}</td></tr>
-            <tr style="border-bottom: 1px solid #F3F4F6;"><td style="padding: 10px 0; color: #6B7280;">Campaign</td><td style="padding: 10px 0;">${campaign}</td></tr>
-            <tr style="border-bottom: 1px solid #F3F4F6;"><td style="padding: 10px 0; color: #6B7280;">Frequency</td><td style="padding: 10px 0;">${frequency}</td></tr>
-            <tr style="border-bottom: 1px solid #F3F4F6;"><td style="padding: 10px 0; color: #6B7280;">Payment Ref</td><td style="padding: 10px 0; font-weight: 600;">${payment_ref}</td></tr>
+            <tr style="border-bottom: 1px solid #F3F4F6;"><td style="padding: 10px 0; color: #6B7280;">Type</td><td style="padding: 10px 0;">${escapeHtml(String(donation_type ?? ""))}</td></tr>
+            <tr style="border-bottom: 1px solid #F3F4F6;"><td style="padding: 10px 0; color: #6B7280;">Campaign</td><td style="padding: 10px 0;">${escapeHtml(String(campaign ?? ""))}</td></tr>
+            <tr style="border-bottom: 1px solid #F3F4F6;"><td style="padding: 10px 0; color: #6B7280;">Frequency</td><td style="padding: 10px 0;">${escapeHtml(String(frequency ?? ""))}</td></tr>
+            <tr style="border-bottom: 1px solid #F3F4F6;"><td style="padding: 10px 0; color: #6B7280;">Payment Ref</td><td style="padding: 10px 0; font-weight: 600;">${escapeHtml(String(payment_ref ?? ""))}</td></tr>
             <tr style="border-bottom: 1px solid #F3F4F6;"><td style="padding: 10px 0; color: #6B7280;">Gift Aid</td><td style="padding: 10px 0;">${gift_aid ? `Yes — claim £${giftAidBonus.toFixed(2)} from HMRC` : "No"}</td></tr>
-            ${is_dedication ? `<tr style="border-bottom: 1px solid #F3F4F6;"><td style="padding: 10px 0; color: #6B7280;">${dedication_type}</td><td style="padding: 10px 0;">${dedication_name}${dedication_message ? ` — "${dedication_message}"` : ""}</td></tr>` : ""}
+            ${is_dedication ? `<tr style="border-bottom: 1px solid #F3F4F6;"><td style="padding: 10px 0; color: #6B7280;">${escapeHtml(String(dedication_type ?? ""))}</td><td style="padding: 10px 0;">${escapeHtml(String(dedication_name ?? ""))}${dedication_message ? ` — "${escapeHtml(String(dedication_message ?? ""))}"` : ""}</td></tr>` : ""}
             <tr><td style="padding: 10px 0; color: #6B7280;">Receipt</td><td style="padding: 10px 0;"><a href="${privateFileHref(receipt_url, true)}" style="color: #0D5C6B; font-weight: 600;">View uploaded receipt (admin login required) →</a></td></tr>
           </table>
           <p style="margin-top: 20px; font-size: 13px; color: #6B7280;">Please verify this transfer in your bank statement and update the donation status in the <a href="https://jaffnamuslimuk.org/admin" style="color: #0D5C6B;">admin dashboard</a>.</p>

@@ -2,6 +2,7 @@
 "use server";
 
 import { createClient } from "@/lib/supabase/server";
+import { escapeHtml } from "@/lib/spam-guard";
 import { Resend } from "resend";
 
 const resend = new Resend(process.env.RESEND_API_KEY);
@@ -85,7 +86,7 @@ export async function subscribeToNewsletterAction(
           <h2 style="color: #ffffff; margin: 0; font-size: 16px;">New Newsletter Subscriber</h2>
         </div>
         <div style="background: #ffffff; padding: 20px 24px; border: 1px solid #E5E7EB; border-top: none; border-radius: 0 0 8px 8px;">
-          <p style="margin: 0; font-size: 15px; color: #111827;"><strong>${email}</strong> has subscribed to the JMA newsletter.</p>
+          <p style="margin: 0; font-size: 15px; color: #111827;"><strong>${escapeHtml(String(email ?? ""))}</strong> has subscribed to the JMA newsletter.</p>
           <p style="margin: 12px 0 0; font-size: 13px; color: #9CA3AF;">View all subscribers in the <a href="https://jaffnamuslimuk.org/admin" style="color: #0D5C6B;">admin dashboard</a>.</p>
         </div>
       </div>

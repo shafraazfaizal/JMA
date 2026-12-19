@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { escapeHtml } from "@/lib/spam-guard";
 import { renderToBuffer, Document } from "@react-pdf/renderer";
 import React from "react";
 import { KHApplicationPDF } from "@/components/pdf/KHApplicationPDF";
@@ -18,11 +19,11 @@ async function sendEmail(pdfBuffer: Buffer, data: KHFormData) {
         subject: `New Khardal Hasana Registration — ${data.firstName} ${data.lastName}`,
         html: `
       <h2>New Khardal Hasana Registration</h2>
-      <p><strong>Name:</strong> ${data.firstName} ${data.lastName}</p>
-      <p><strong>Email:</strong> ${data.email}</p>
-      <p><strong>Phone:</strong> ${data.mobile}</p>
-      <p><strong>Address:</strong> ${data.address}, ${data.postCode}</p>
-      <p><strong>Membership Type:</strong> ${data.membershipType}</p>
+      <p><strong>Name:</strong> ${escapeHtml(String(data.firstName ?? ""))} ${escapeHtml(String(data.lastName ?? ""))}</p>
+      <p><strong>Email:</strong> ${escapeHtml(String(data.email ?? ""))}</p>
+      <p><strong>Phone:</strong> ${escapeHtml(String(data.mobile ?? ""))}</p>
+      <p><strong>Address:</strong> ${escapeHtml(String(data.address ?? ""))}, ${escapeHtml(String(data.postCode ?? ""))}</p>
+      <p><strong>Membership Type:</strong> ${escapeHtml(String(data.membershipType ?? ""))}</p>
       <p><strong>Family Members:</strong> ${data.familyMembers.length}</p>
       <p>The completed and <strong>digitally signed</strong> application form is attached.</p>
     `,

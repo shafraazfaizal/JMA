@@ -2,6 +2,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { escapeHtml } from "@/lib/spam-guard";
 import { Resend } from "resend";
 import {
     createShowcaseSubmission,
@@ -32,32 +33,32 @@ export async function submitShowcaseAction(
             <p style="color: rgba(255,255,255,0.65); margin: 0; font-size: 14px;">JMA Student Showcase</p>
           </div>
           <div style="background: #ffffff; padding: 32px 24px; border: 1px solid #E5E7EB; border-top: none; border-radius: 0 0 8px 8px;">
-            <p style="margin: 0 0 16px; color: #374151; line-height: 1.6;">Assalamu Alaikum ${data.parent_name},</p>
+            <p style="margin: 0 0 16px; color: #374151; line-height: 1.6;">Assalamu Alaikum ${escapeHtml(String(data.parent_name ?? ""))},</p>
             <p style="margin: 0 0 16px; color: #374151; line-height: 1.6;">
-              Jazakallahu Khayran for submitting on behalf of <strong>${data.child_name}</strong>! We have received their submission and our team will review it shortly Insha Allah
+              Jazakallahu Khayran for submitting on behalf of <strong>${escapeHtml(String(data.child_name ?? ""))}</strong>! We have received their submission and our team will review it shortly Insha Allah
             </p>
             <div style="background: #F9FAFB; border-radius: 8px; border-left: 3px solid #C9A84C; padding: 16px; margin: 24px 0;">
               <table style="width: 100%; border-collapse: collapse;">
                 <tr>
                   <td style="font-size: 12px; color: #9CA3AF; padding: 4px 0; width: 130px;">Child's Name</td>
-                  <td style="font-size: 14px; color: #111827; font-weight: 600; padding: 4px 0;">${data.child_name}</td>
+                  <td style="font-size: 14px; color: #111827; font-weight: 600; padding: 4px 0;">${escapeHtml(String(data.child_name ?? ""))}</td>
                 </tr>
                 <tr>
                   <td style="font-size: 12px; color: #9CA3AF; padding: 4px 0;">Category</td>
-                  <td style="font-size: 14px; color: #111827; padding: 4px 0;">${data.category}</td>
+                  <td style="font-size: 14px; color: #111827; padding: 4px 0;">${escapeHtml(String(data.category ?? ""))}</td>
                 </tr>
                 <tr>
                   <td style="font-size: 12px; color: #9CA3AF; padding: 4px 0;">Title</td>
-                  <td style="font-size: 14px; color: #111827; padding: 4px 0;">${data.title}</td>
+                  <td style="font-size: 14px; color: #111827; padding: 4px 0;">${escapeHtml(String(data.title ?? ""))}</td>
                 </tr>
                 <tr>
                   <td style="font-size: 12px; color: #9CA3AF; padding: 4px 0;">Age Group</td>
-                  <td style="font-size: 14px; color: #111827; padding: 4px 0;">${data.age_group}</td>
+                  <td style="font-size: 14px; color: #111827; padding: 4px 0;">${escapeHtml(String(data.age_group ?? ""))}</td>
                 </tr>
               </table>
             </div>
             <p style="margin: 0 0 16px; color: #374151; line-height: 1.6;">
-              Once reviewed, we will notify you when ${data.child_name}'s work is published on the showcase page. May Allah bless your child and reward your efforts.
+              Once reviewed, we will notify you when ${escapeHtml(String(data.child_name ?? ""))}'s work is published on the showcase page. May Allah bless your child and reward your efforts.
             </p>
             <p style="margin: 0 0 4px; color: #374151;">Wassalamu Alaikum,</p>
             <p style="margin: 0; font-weight: 600; color: #111827;">JMA UK Team</p>
@@ -85,35 +86,35 @@ export async function submitShowcaseAction(
             <table style="width: 100%; border-collapse: collapse; margin-bottom: 24px;">
               <tr>
                 <td style="padding: 8px 0; font-size: 13px; color: #9CA3AF; width: 130px;">Child's Name</td>
-                <td style="padding: 8px 0; font-size: 14px; color: #111827; font-weight: 600;">${data.child_name}</td>
+                <td style="padding: 8px 0; font-size: 14px; color: #111827; font-weight: 600;">${escapeHtml(String(data.child_name ?? ""))}</td>
               </tr>
               <tr style="border-top: 1px solid #F3F4F6;">
                 <td style="padding: 8px 0; font-size: 13px; color: #9CA3AF;">Age Group</td>
-                <td style="padding: 8px 0; font-size: 14px; color: #111827;">${data.age_group}</td>
+                <td style="padding: 8px 0; font-size: 14px; color: #111827;">${escapeHtml(String(data.age_group ?? ""))}</td>
               </tr>
               <tr style="border-top: 1px solid #F3F4F6;">
                 <td style="padding: 8px 0; font-size: 13px; color: #9CA3AF;">Parent</td>
-                <td style="padding: 8px 0; font-size: 14px; color: #111827;">${data.parent_name} · <a href="mailto:${data.parent_email}" style="color: #0D5C6B;">${data.parent_email}</a></td>
+                <td style="padding: 8px 0; font-size: 14px; color: #111827;">${escapeHtml(String(data.parent_name ?? ""))} · <a href="mailto:${escapeHtml(String(data.parent_email ?? ""))}" style="color: #0D5C6B;">${escapeHtml(String(data.parent_email ?? ""))}</a></td>
               </tr>
               <tr style="border-top: 1px solid #F3F4F6;">
                 <td style="padding: 8px 0; font-size: 13px; color: #9CA3AF;">Category</td>
                 <td style="padding: 8px 0;">
-                  <span style="display: inline-block; background: #E8F4F6; color: #0D5C6B; font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 9999px;">${data.category}</span>
+                  <span style="display: inline-block; background: #E8F4F6; color: #0D5C6B; font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 9999px;">${escapeHtml(String(data.category ?? ""))}</span>
                 </td>
               </tr>
               <tr style="border-top: 1px solid #F3F4F6;">
                 <td style="padding: 8px 0; font-size: 13px; color: #9CA3AF;">Title</td>
-                <td style="padding: 8px 0; font-size: 14px; color: #111827; font-weight: 600;">${data.title}</td>
+                <td style="padding: 8px 0; font-size: 14px; color: #111827; font-weight: 600;">${escapeHtml(String(data.title ?? ""))}</td>
               </tr>
               ${data.file_url ? `
               <tr style="border-top: 1px solid #F3F4F6;">
                 <td style="padding: 8px 0; font-size: 13px; color: #9CA3AF;">File</td>
-                <td style="padding: 8px 0; font-size: 14px;"><a href="${data.file_url}" style="color: #0D5C6B;">View attached file (${data.file_type})</a></td>
+                <td style="padding: 8px 0; font-size: 14px;"><a href="${escapeHtml(String(data.file_url ?? ""))}" style="color: #0D5C6B;">View attached file (${escapeHtml(String(data.file_type ?? ""))})</a></td>
               </tr>` : ""}
             </table>
             <div style="background: #F9FAFB; border-radius: 8px; border-left: 3px solid #C9A84C; padding: 16px;">
               <p style="margin: 0 0 8px; font-size: 12px; font-weight: 600; color: #9CA3AF; text-transform: uppercase; letter-spacing: 0.05em;">Description</p>
-              <p style="margin: 0; font-size: 14px; color: #374151; line-height: 1.7; white-space: pre-wrap;">${data.description}</p>
+              <p style="margin: 0; font-size: 14px; color: #374151; line-height: 1.7; white-space: pre-wrap;">${escapeHtml(String(data.description ?? ""))}</p>
             </div>
             <p style="margin: 24px 0 0; font-size: 13px; color: #6B7280;">
               Review and publish this submission in the <a href="https://jaffnamuslimuk.org/admin/showcase" style="color: #0D5C6B;">admin dashboard</a>.
