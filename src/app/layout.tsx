@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 import PublicChrome from "@/components/layout/PublicChrome";
 import PWAInstallBanner from "@/components/pwa/PWAInstallBanner";
+import PWAUpdatePrompt from "@/components/pwa/PWAUpdatePrompt";
+import { APPLE_SPLASH_SCREENS } from "@/lib/pwa/splash-screens";
 
 export const metadata: Metadata = {
   title: {
@@ -61,7 +63,10 @@ export default function RootLayout({
         {/* PWA */}
         <link rel="manifest" href="/manifest.json" />
         <meta name="theme-color" content="#073D47" />
-        <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+        <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png" />
+        {APPLE_SPLASH_SCREENS.map((s) => (
+          <link key={s.href} rel="apple-touch-startup-image" media={s.media} href={s.href} />
+        ))}
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="default" />
         <meta name="apple-mobile-web-app-title" content="JMA UK" />
@@ -70,6 +75,7 @@ export default function RootLayout({
       <body style={{ fontFamily: "var(--font-inter)", margin: 0 }}>
         <PublicChrome>{children}</PublicChrome>
         <PWAInstallBanner />
+        <PWAUpdatePrompt />
       </body>
     </html>
   );

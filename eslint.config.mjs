@@ -19,6 +19,7 @@ const eslintConfig = defineConfig([
     "public/workbox-*.js.map",
     "public/worker-*.js",
     "public/fallback-*.js",
+    "public/swe-worker-*.js",
   ]),
 ]);
 
