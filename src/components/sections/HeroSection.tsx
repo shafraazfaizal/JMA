@@ -406,9 +406,13 @@ function AnnouncementStrip({ announcements }: { announcements: FeedAnnouncement[
     const [index, setIndex] = useState(0);
     const [paused, setPaused] = useState(false);
 
-    useEffect(() => {
+    // Reset to the first item when the number of announcements changes.
+    // (React's recommended "adjust state while rendering" pattern, instead of an effect.)
+    const [prevCount, setPrevCount] = useState(announcements.length);
+    if (prevCount !== announcements.length) {
+        setPrevCount(announcements.length);
         setIndex(0);
-    }, [announcements.length]);
+    }
 
     useEffect(() => {
         if (announcements.length <= 1 || paused) return;

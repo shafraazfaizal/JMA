@@ -156,9 +156,9 @@ export default function DonationSection() {
                                 marginBottom: "0.75rem",
                             }}
                         >
-                            "The support from JMA donors rebuilt our masjid and gave our
+                            &quot;The support from JMA donors rebuilt our masjid and gave our
                             children a safe place to learn. We make du&apos;a for every
-                            donor."
+                            donor.&quot;
                         </p>
                         <footer
                             style={{

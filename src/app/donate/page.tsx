@@ -436,7 +436,7 @@ function DonatePageInner() {
                             <BankRow label="Account No." value={siteConfig.bankDetails.accountNumber} />
                             <div style={{ marginTop: "1rem", backgroundColor: "rgba(201,168,76,0.12)", border: "1px solid rgba(201,168,76,0.3)", borderRadius: "0.5rem", padding: "0.75rem 1rem" }}>
                                 <p style={{ fontFamily: "var(--font-inter)", fontSize: "0.8125rem", color: "#C9A84C", lineHeight: 1.6 }}>
-                                    <strong>Reference:</strong> Please use your name + donation type as your payment reference so we can match your transfer. e.g. <em>"{form.fullName} {form.donationType}"</em>
+                                    <strong>Reference:</strong> Please use your name + donation type as your payment reference so we can match your transfer. e.g. <em>&quot;{form.fullName} {form.donationType}&quot;</em>
                                 </p>
                             </div>
                         </div>

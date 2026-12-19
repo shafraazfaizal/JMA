@@ -206,7 +206,7 @@ export default function PresidentMessage() {
                             position: "relative",
                             zIndex: 1,
                         }}>
-                            "Every pound entrusted to JMA carries with it the hope of a family in Jaffna. We treat that trust as sacred."
+                            &quot;Every pound entrusted to JMA carries with it the hope of a family in Jaffna. We treat that trust as sacred.&quot;
                         </blockquote>
                     </div>
 
