@@ -48,3 +48,6 @@ public/workbox-*.js.map
 # Serwist (generated service worker files)
 public/swe-worker-*.js
 public/swe-worker-*.js.map
+
+# Private files migration log (local record of moved files)
+scripts/private-migration-log.json
