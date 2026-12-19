@@ -15,7 +15,10 @@ const revision = randomUUID();
 const publicDir = path.join(process.cwd(), "public");
 const hashOf = (file: string) => createHash("md5").update(readFileSync(path.join(publicDir, file))).digest("hex");
 const publicPrecache = [
-  ...readdirSync(path.join(publicDir, "icons")).map((f) => `icons/${f}`),
+  // Files only — sub-folders (e.g. icons/admin for the JMA Admin app) aren't precached.
+  ...readdirSync(path.join(publicDir, "icons"), { withFileTypes: true })
+    .filter((e) => e.isFile())
+    .map((e) => `icons/${e.name}`),
   "manifest.json",
 ].map((file) => ({ url: `/${file}`, revision: hashOf(file) }));
 

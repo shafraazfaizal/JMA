@@ -413,10 +413,58 @@ html[data-standalone] .admin-shell-root {
 /* Soft fade between pages in the installed app (opacity only, so fixed
    elements inside pages keep their position during the fade). */
 html[data-standalone] main {
-  animation: jma-page-in 220ms ease-out both;
+  /* "backwards", not "both": once the fade ends nothing stays applied, so
+     pop-ups inside pages (drawers, lightboxes) can sit above the app bars. */
+  animation: jma-page-in 220ms ease-out backwards;
 }
 @keyframes jma-page-in { from { opacity: 0; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) {
   html[data-standalone] main { animation: none; }
+}
+
+/* ── Admin: donations ───────────────────────────────────────────────────── */
+.jma-don-row { transition: background-color 120ms ease; }
+.jma-don-row:hover { background-color: #F9FAFB !important; }
+.jma-don-tabs::-webkit-scrollbar { display: none; }
+.jma-don-drawer {
+  position: fixed; z-index: 81; top: 0; right: 0; bottom: 0;
+  width: min(480px, 100vw);
+  background: #ffffff;
+  box-shadow: -24px 0 60px rgba(7,61,71,0.22);
+  padding-top: env(safe-area-inset-top, 0px);
+  font-family: var(--font-inter);
+}
+.jma-don-actions { padding-bottom: calc(0.875rem + env(safe-area-inset-bottom, 0px)) !important; }
+.jma-don-toast { bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px)); }
+@media (max-width: 640px) {
+  .jma-don-drawer {
+    top: auto; left: 0; width: 100vw; height: 94dvh;
+    border-radius: 1.25rem 1.25rem 0 0;
+    padding-top: 0;
+    box-shadow: 0 -16px 48px rgba(7,61,71,0.25);
+  }
+}
+html[data-standalone] .jma-don-toast { bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
+.jma-spin { animation: jma-spin 0.8s linear infinite; }
+@keyframes jma-spin { to { transform: rotate(360deg); } }
+
+/* ── Admin: phone layout + installed "JMA Admin" app ─────────────────────── */
+@media (min-width: 901px) {
+  .jma-admin-mobile { display: none !important; }
+}
+@media (max-width: 900px) {
+  .jma-admin-sidebar { display: none !important; }
+  .jma-admin-main {
+    padding:
+      calc(56px + env(safe-area-inset-top, 0px) + 1.25rem)
+      max(1rem, env(safe-area-inset-right, 0px))
+      calc(104px + env(safe-area-inset-bottom, 0px))
+      max(1rem, env(safe-area-inset-left, 0px)) !important;
+  }
+  /* The admin top bar handles the status-bar gap itself */
+  html[data-standalone] .admin-shell-root { padding-top: 0; }
+  html[data-standalone] body:has(.admin-shell-root) { padding-top: 0; }
+  /* Wide admin tables scroll sideways instead of breaking the page */
+  .jma-admin-main table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
 }
 
