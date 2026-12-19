@@ -28,7 +28,7 @@ export default function AppShell() {
         <>
             <AppTopBar pathname={pathname} />
             {/* Keeps page content clear of the fixed tab bar */}
-            <div className="app-only" aria-hidden="true" style={{ display: "block", height: "calc(64px + env(safe-area-inset-bottom, 0px))" }} />
+            <div className="app-only" aria-hidden="true" style={{ display: "block", height: "calc(84px + env(safe-area-inset-bottom, 0px))" }} />
             <AppTabBar pathname={pathname} moreOpen={moreOpen} onMore={() => setMoreOpen((o) => !o)} />
             <MoreSheet open={moreOpen} onClose={() => setMoreOpen(false)} pathname={pathname} />
         </>
@@ -53,8 +53,9 @@ function AppTopBar({ pathname }: { pathname: string }) {
             style={{
                 display: "flex", position: "fixed", top: 0, left: 0, right: 0, zIndex: 60,
                 paddingTop: "env(safe-area-inset-top, 0px)",
-                background: "linear-gradient(180deg, #073D47 0%, #0A4A56 100%)",
-                boxShadow: "0 1px 0 rgba(201,168,76,0.25), 0 4px 16px rgba(7,61,71,0.18)",
+                background: "linear-gradient(180deg, rgba(7,61,71,0.92) 0%, rgba(10,74,86,0.82) 100%)",
+                backdropFilter: "saturate(180%) blur(20px)", WebkitBackdropFilter: "saturate(180%) blur(20px)",
+                boxShadow: "inset 0 -1px 0 rgba(201,168,76,0.30), 0 6px 24px rgba(7,61,71,0.18)",
             }}
         >
             <div style={{ position: "relative", height: "52px", width: "100%", display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0 0.5rem 0 0.75rem" }}>
@@ -92,57 +93,70 @@ function AppTopBar({ pathname }: { pathname: string }) {
     );
 }
 
-// ── Bottom tab bar ───────────────────────────────────────────────────────
+// ── Bottom tab bar — floating glass capsule ─────────────────────────────
+//
+// The gold-tinted pill slides to the tapped tab IMMEDIATELY (before the page
+// has loaded), so every tap feels instant. "pending" remembers which tab was
+// tapped and on which page; once the URL changes it no longer matches and the
+// real route takes over — no effects needed.
+
+type Pending = { href: string; from: string } | null;
 
 function AppTabBar({ pathname, moreOpen, onMore }: { pathname: string; moreOpen: boolean; onMore: () => void }) {
-    const moreActive = moreOpen || isMoreActive(pathname);
+    const reduceMotion = useReducedMotion();
+    const [pending, setPending] = useState<Pending>(null);
+    const pendingHref = pending && pending.from === pathname ? pending.href : null;
+
+    const activeKey = moreOpen
+        ? "more"
+        : pendingHref ?? (APP_TABS.find((t) => isTabActive(t, pathname))?.href ?? (isMoreActive(pathname) ? "more" : null));
 
     const tabStyle = (active: boolean): React.CSSProperties => ({
-        flex: 1, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: "3px",
-        minHeight: "56px", border: "none", background: "transparent", cursor: "pointer", textDecoration: "none",
-        color: active ? "#0D5C6B" : "#6B7280",
-        fontFamily: "var(--font-inter)", fontWeight: active ? 700 : 500, fontSize: "0.6875rem",
+        position: "relative", flex: 1, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: "2px",
+        minHeight: "54px", border: "none", background: "transparent", cursor: "pointer", textDecoration: "none",
+        color: active ? "#073D47" : "rgba(7,61,71,0.55)",
+        fontFamily: "var(--font-inter)", fontWeight: active ? 700 : 600, fontSize: "0.65625rem", letterSpacing: "0.01em",
+        transition: "color 160ms ease",
+        WebkitTapHighlightColor: "transparent",
     });
 
-    return (
-        <nav
-            className="app-only app-chrome"
-            aria-label="App"
-            style={{
-                display: "flex", position: "fixed", left: 0, right: 0, bottom: 0, zIndex: 60,
-                paddingBottom: "env(safe-area-inset-bottom, 0px)",
-                backgroundColor: "rgba(255,255,255,0.94)",
-                backdropFilter: "saturate(180%) blur(16px)", WebkitBackdropFilter: "saturate(180%) blur(16px)",
-                borderTop: "1px solid rgba(7,61,71,0.08)",
-                boxShadow: "0 -4px 20px rgba(7,61,71,0.06)",
-            }}
-        >
-            {APP_TABS.map((tab) => {
-                const active = !moreOpen && isTabActive(tab, pathname);
-                const Icon = TAB_ICONS[tab.icon];
-                return (
-                    <Link key={tab.href} href={tab.href} className="app-press" aria-current={active ? "page" : undefined} style={tabStyle(active)}>
-                        <TabIcon Icon={Icon} active={active} />
-                        {tab.label}
-                    </Link>
-                );
-            })}
-            <button type="button" onClick={onMore} className="app-press" aria-expanded={moreOpen} aria-haspopup="dialog" style={tabStyle(moreActive)}>
-                <TabIcon Icon={LayoutGrid} active={moreActive} />
-                More
-            </button>
-        </nav>
+    const pill = (
+        <motion.span
+            layoutId="jma-tab-pill"
+            aria-hidden="true"
+            className="jma-tab-pill"
+            transition={reduceMotion ? { duration: 0 } : { type: "spring", stiffness: 520, damping: 38, mass: 0.8 }}
+        />
     );
-}
 
-function TabIcon({ Icon, active }: { Icon: typeof House; active: boolean }) {
     return (
-        <span style={{ position: "relative", display: "flex" }}>
-            <Icon size={23} strokeWidth={active ? 2.4 : 1.9} aria-hidden="true" />
-            {active && (
-                <span aria-hidden="true" style={{ position: "absolute", left: "50%", bottom: "-7px", width: "4px", height: "4px", marginLeft: "-2px", borderRadius: "50%", backgroundColor: "#C9A84C" }} />
-            )}
-        </span>
+        <nav className="app-only app-chrome jma-tabbar" aria-label="App">
+            <div className="jma-tabbar__glass">
+                {APP_TABS.map((tab) => {
+                    const active = activeKey === tab.href;
+                    const Icon = TAB_ICONS[tab.icon];
+                    return (
+                        <Link
+                            key={tab.href}
+                            href={tab.href}
+                            className="app-press"
+                            aria-current={active ? "page" : undefined}
+                            style={tabStyle(active)}
+                            onClick={() => { if (tab.href !== pathname) setPending({ href: tab.href, from: pathname }); }}
+                        >
+                            {active && pill}
+                            <Icon size={22} strokeWidth={active ? 2.35 : 1.9} aria-hidden="true" style={{ position: "relative" }} />
+                            <span style={{ position: "relative" }}>{tab.label}</span>
+                        </Link>
+                    );
+                })}
+                <button type="button" onClick={onMore} className="app-press" aria-expanded={moreOpen} aria-haspopup="dialog" style={tabStyle(activeKey === "more")}>
+                    {activeKey === "more" && pill}
+                    <LayoutGrid size={22} strokeWidth={activeKey === "more" ? 2.35 : 1.9} aria-hidden="true" style={{ position: "relative" }} />
+                    <span style={{ position: "relative" }}>More</span>
+                </button>
+            </div>
+        </nav>
     );
 }
 
@@ -174,7 +188,7 @@ function MoreSheet({ open, onClose, pathname }: { open: boolean; onClose: () => 
                         onClick={onClose}
                         initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
                         transition={{ duration: 0.2 }}
-                        style={{ display: "block", position: "fixed", inset: 0, zIndex: 58, backgroundColor: "rgba(7,61,71,0.35)" }}
+                        style={{ display: "block", position: "fixed", inset: 0, zIndex: 58, backgroundColor: "rgba(7,61,71,0.30)", backdropFilter: "blur(6px)", WebkitBackdropFilter: "blur(6px)" }}
                     />
                     <motion.div
                         key="more-sheet"
@@ -182,17 +196,18 @@ function MoreSheet({ open, onClose, pathname }: { open: boolean; onClose: () => 
                         role="dialog"
                         aria-modal="true"
                         aria-label="More"
-                        initial={reduceMotion ? { opacity: 0 } : { y: "100%" }}
-                        animate={reduceMotion ? { opacity: 1 } : { y: 0 }}
-                        exit={reduceMotion ? { opacity: 0 } : { y: "100%" }}
+                        initial={reduceMotion ? { opacity: 0 } : { y: 40, opacity: 0, scale: 0.97 }}
+                        animate={reduceMotion ? { opacity: 1 } : { y: 0, opacity: 1, scale: 1 }}
+                        exit={reduceMotion ? { opacity: 0 } : { y: 40, opacity: 0, scale: 0.97 }}
                         transition={{ type: "spring", damping: 32, stiffness: 340 }}
                         style={{
-                            display: "block", position: "fixed", left: 0, right: 0,
-                            bottom: "calc(56px + env(safe-area-inset-bottom, 0px))", zIndex: 59,
-                            maxHeight: "calc(100dvh - 56px - env(safe-area-inset-bottom, 0px) - env(safe-area-inset-top, 0px) - 64px)",
-                            overflowY: "auto", overscrollBehavior: "contain",
-                            backgroundColor: "#F9FAFB", borderRadius: "1.25rem 1.25rem 0 0",
-                            boxShadow: "0 -12px 40px rgba(7,61,71,0.25)",
+                            display: "block", position: "fixed", left: "max(10px, env(safe-area-inset-left, 0px))", right: "max(10px, env(safe-area-inset-right, 0px))",
+                            bottom: "calc(84px + env(safe-area-inset-bottom, 0px))", zIndex: 61,
+                            maxHeight: "calc(100dvh - 84px - env(safe-area-inset-bottom, 0px) - env(safe-area-inset-top, 0px) - 72px)",
+                            overflowY: "auto", overscrollBehavior: "contain", transformOrigin: "50% 100%",
+                            backgroundColor: "#F9FAFB", borderRadius: "1.5rem",
+                            border: "1px solid rgba(255,255,255,0.7)",
+                            boxShadow: "0 24px 60px rgba(7,61,71,0.30), 0 2px 8px rgba(7,61,71,0.08)",
                         }}
                     >
                         <div style={{ position: "sticky", top: 0, zIndex: 1, backgroundColor: "#F9FAFB", padding: "0.625rem 1rem 0.5rem", display: "flex", alignItems: "center", justifyContent: "space-between" }}>

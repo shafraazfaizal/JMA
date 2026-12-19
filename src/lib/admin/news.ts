@@ -1,4 +1,5 @@
 import { createClient } from "@/lib/supabase/server";
+import { createPublicClient } from "@/lib/supabase/public";
 import type { DBNewsArticle } from "@/types/database";
 
 export { slugify, estimateReadTime } from "@/lib/admin/news-utils";
@@ -8,7 +9,7 @@ export { slugify, estimateReadTime } from "@/lib/admin/news-utils";
 // ============================================
 
 export async function getAllNewsArticles(): Promise<DBNewsArticle[]> {
-    const supabase = await createClient();
+    const supabase = createPublicClient();
     const { data, error } = await supabase
         .from("news_articles")
         .select("*")
@@ -22,7 +23,7 @@ export async function getAllNewsArticles(): Promise<DBNewsArticle[]> {
 }
 
 export async function getNewsArticleBySlug(slug: string): Promise<DBNewsArticle | null> {
-    const supabase = await createClient();
+    const supabase = createPublicClient();
     const { data, error } = await supabase
         .from("news_articles")
         .select("*")

@@ -4,6 +4,7 @@
 // import and the <LaunchReveal /> line.
 
 import HeroSection from "@/components/sections/HeroSection";
+import { safe } from "@/lib/safe-data";
 import CampaignBanner from "@/components/sections/CampaignBanner";
 import DonationSection from "@/components/sections/DonationSection";
 import CampaignsSection from "@/components/sections/CampaignsSection";
@@ -29,11 +30,11 @@ export const revalidate = 60;
 
 export default async function HomePage() {
     const [announcements, articles, events, campaigns, featuredMedia, quizPromo] = await Promise.all([
-        getAnnouncementFeed(),
-        getAllNewsArticles(),
-        getAllEvents(),
-        getAllCampaigns(),
-        getFeaturedMedia(),
+        safe(getAnnouncementFeed(), [], "announcements"),
+        safe(getAllNewsArticles(), [], "news"),
+        safe(getAllEvents(), [], "events"),
+        safe(getAllCampaigns(), [], "campaigns"),
+        safe(getFeaturedMedia(), [], "featured media"),
         getOpenQuizPromo(), // never throws; null when no quiz is open
     ]);
 

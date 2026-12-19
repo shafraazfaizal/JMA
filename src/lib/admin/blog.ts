@@ -1,4 +1,5 @@
 import { createClient } from "@/lib/supabase/server";
+import { createPublicClient } from "@/lib/supabase/public";
 import type { DBBlogPost } from "@/types/database";
 
 export { slugify, estimateReadTime } from "@/lib/admin/blog-utils";
@@ -8,7 +9,7 @@ export { slugify, estimateReadTime } from "@/lib/admin/blog-utils";
 // ============================================
 
 export async function getAllBlogPosts(): Promise<DBBlogPost[]> {
-    const supabase = await createClient();
+    const supabase = createPublicClient();
     const { data, error } = await supabase
         .from("blog_posts")
         .select("*")
@@ -22,7 +23,7 @@ export async function getAllBlogPosts(): Promise<DBBlogPost[]> {
 }
 
 export async function getBlogPostBySlug(slug: string): Promise<DBBlogPost | null> {
-    const supabase = await createClient();
+    const supabase = createPublicClient();
     const { data, error } = await supabase
         .from("blog_posts")
         .select("*")

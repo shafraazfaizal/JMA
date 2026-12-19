@@ -1,4 +1,5 @@
 import { createClient } from "@/lib/supabase/server";
+import { createPublicClient } from "@/lib/supabase/public";
 import type { DBImpactStory, DBAnnualHighlight, DBProjectCategory } from "@/types/database";
 
 // ============================================
@@ -6,7 +7,7 @@ import type { DBImpactStory, DBAnnualHighlight, DBProjectCategory } from "@/type
 // ============================================
 
 export async function getAllImpactStories(): Promise<DBImpactStory[]> {
-    const supabase = await createClient();
+    const supabase = createPublicClient();
     const { data, error } = await supabase
         .from("impact_stories")
         .select("*")
@@ -81,7 +82,7 @@ export async function deleteImpactStory(id: string) {
 // ============================================
 
 export async function getAllAnnualHighlights(): Promise<DBAnnualHighlight[]> {
-    const supabase = await createClient();
+    const supabase = createPublicClient();
     const { data, error } = await supabase
         .from("annual_highlights")
         .select("*")
@@ -150,7 +151,7 @@ export async function deleteAnnualHighlight(id: string) {
 // ============================================
 
 export async function getAllProjectCategories(): Promise<DBProjectCategory[]> {
-    const supabase = await createClient();
+    const supabase = createPublicClient();
     const { data, error } = await supabase
         .from("project_categories")
         .select("*")

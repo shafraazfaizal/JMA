@@ -4,6 +4,11 @@ import CampaignDetailClient from "@/components/campaigns/CampaignDetailClient";
 
 export const revalidate = 60;
 
+// Cache each page the first time it's opened (then refresh every 60s / on admin edit).
+export async function generateStaticParams() {
+    return [];
+}
+
 export default async function CampaignDetailPage({
     params,
 }: {

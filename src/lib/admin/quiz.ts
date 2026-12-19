@@ -1,5 +1,6 @@
 // src/lib/admin/quiz.ts
 import { createClient, createServiceClient } from "@/lib/supabase/server";
+import { createPublicClient } from "@/lib/supabase/public";
 import type { DBQuizRegistration, DBQuizSession, AgeGroup } from "@/types/database";
 
 // ── Sessions ─────────────────────────────────────────────────
@@ -16,7 +17,7 @@ export async function getAllQuizSessions(): Promise<DBQuizSession[]> {
 }
 
 export async function getActiveQuizSession(): Promise<DBQuizSession | null> {
-    const supabase = await createClient();
+    const supabase = createPublicClient();
     const { data, error } = await supabase
         .from("quiz_sessions")
         .select("*")
@@ -28,7 +29,7 @@ export async function getActiveQuizSession(): Promise<DBQuizSession | null> {
 }
 
 export async function getLatestPublishedQuizSession(): Promise<DBQuizSession | null> {
-    const supabase = await createClient();
+    const supabase = createPublicClient();
     const { data, error } = await supabase
         .from("quiz_sessions")
         .select("*")
