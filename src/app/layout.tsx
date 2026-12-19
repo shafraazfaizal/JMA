@@ -1,9 +1,21 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import PublicChrome from "@/components/layout/PublicChrome";
 import PWAInstallBanner from "@/components/pwa/PWAInstallBanner";
 import PWAUpdatePrompt from "@/components/pwa/PWAUpdatePrompt";
 import { APPLE_SPLASH_SCREENS } from "@/lib/pwa/splash-screens";
+
+// viewport-fit=cover lets the app's teal top bar run under the iPhone notch;
+// safe-area padding keeps content clear of it.
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+};
+
+// Runs before first paint: marks <html data-standalone> when JMA is opened
+// from the Home Screen, so the app shell shows with no flicker.
+const STANDALONE_SCRIPT = `try{if(window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone===true){document.documentElement.setAttribute("data-standalone","")}}catch(e){}`;
 
 export const metadata: Metadata = {
   title: {
@@ -47,7 +59,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" data-scroll-behavior="smooth">
+    <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         {/* Google Fonts — loaded via <link>, NOT next/font */}
         <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -60,6 +72,7 @@ export default function RootLayout({
           href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=Noto+Serif+Display:ital,wght@0,400;0,600;1,400;1,600&display=swap"
           rel="stylesheet"
         />
+        <script dangerouslySetInnerHTML={{ __html: STANDALONE_SCRIPT }} />
         {/* PWA */}
         <link rel="manifest" href="/manifest.json" />
         <meta name="theme-color" content="#073D47" />
@@ -68,7 +81,7 @@ export default function RootLayout({
           <link key={s.href} rel="apple-touch-startup-image" media={s.media} href={s.href} />
         ))}
         <meta name="apple-mobile-web-app-capable" content="yes" />
-        <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+        <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
         <meta name="apple-mobile-web-app-title" content="JMA UK" />
         <meta name="mobile-web-app-capable" content="yes" />
       </head>
