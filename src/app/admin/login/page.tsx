@@ -103,17 +103,25 @@ export default function AdminLoginPage() {
                         </div>
                     )}
 
+                    {/* A real <form> + autocomplete hints let iPhone Keychain / password
+                        managers save and fill the admin login (also in the installed app). */}
+                    <form onSubmit={(e) => { e.preventDefault(); handleLogin(); }}>
                     {/* Email */}
                     <div style={{ marginBottom: "1.25rem" }}>
-                        <label style={{ display: "block", fontFamily: "var(--font-inter)", fontWeight: 600, fontSize: "0.8125rem", color: "#374151", marginBottom: "0.5rem" }}>
+                        <label htmlFor="admin-email" style={{ display: "block", fontFamily: "var(--font-inter)", fontWeight: 600, fontSize: "0.8125rem", color: "#374151", marginBottom: "0.5rem" }}>
                             Email
                         </label>
                         <input
+                            id="admin-email"
+                            name="email"
                             type="email"
+                            autoComplete="username"
+                            autoCapitalize="none"
+                            autoCorrect="off"
+                            inputMode="email"
                             placeholder="admin@jaffnamuslimuk.org"
                             value={email}
                             onChange={(e) => { setEmail(e.target.value); setError(""); }}
-                            onKeyDown={(e) => { if (e.key === "Enter") handleLogin(); }}
                             style={{ width: "100%", padding: "0.8125rem 1rem", borderRadius: "0.5rem", border: "1.5px solid #E5E7EB", fontFamily: "var(--font-inter)", fontSize: "0.9375rem", color: "#111827", outline: "none", boxSizing: "border-box" as const, transition: "border-color 0.15s ease" }}
                             onFocus={(e) => { (e.target as HTMLInputElement).style.borderColor = "#0D5C6B"; }}
                             onBlur={(e) => { (e.target as HTMLInputElement).style.borderColor = "#E5E7EB"; }}
@@ -122,16 +130,18 @@ export default function AdminLoginPage() {
 
                     {/* Password */}
                     <div style={{ marginBottom: "1.75rem" }}>
-                        <label style={{ display: "block", fontFamily: "var(--font-inter)", fontWeight: 600, fontSize: "0.8125rem", color: "#374151", marginBottom: "0.5rem" }}>
+                        <label htmlFor="admin-password" style={{ display: "block", fontFamily: "var(--font-inter)", fontWeight: 600, fontSize: "0.8125rem", color: "#374151", marginBottom: "0.5rem" }}>
                             Password
                         </label>
                         <div style={{ position: "relative" }}>
                             <input
+                                id="admin-password"
+                                name="password"
                                 type={showPassword ? "text" : "password"}
+                                autoComplete="current-password"
                                 placeholder="••••••••"
                                 value={password}
                                 onChange={(e) => { setPassword(e.target.value); setError(""); }}
-                                onKeyDown={(e) => { if (e.key === "Enter") handleLogin(); }}
                                 style={{ width: "100%", padding: "0.8125rem 2.75rem 0.8125rem 1rem", borderRadius: "0.5rem", border: "1.5px solid #E5E7EB", fontFamily: "var(--font-inter)", fontSize: "0.9375rem", color: "#111827", outline: "none", boxSizing: "border-box" as const, transition: "border-color 0.15s ease" }}
                                 onFocus={(e) => { (e.target as HTMLInputElement).style.borderColor = "#0D5C6B"; }}
                                 onBlur={(e) => { (e.target as HTMLInputElement).style.borderColor = "#E5E7EB"; }}
@@ -149,7 +159,7 @@ export default function AdminLoginPage() {
 
                     {/* Submit */}
                     <button
-                        onClick={handleLogin}
+                        type="submit"
                         disabled={loading}
                         style={{ width: "100%", display: "flex", alignItems: "center", justifyContent: "center", gap: "0.5rem", padding: "0.9375rem", borderRadius: "0.5rem", border: "none", backgroundColor: loading ? "#094955" : "#0D5C6B", color: "#ffffff", fontFamily: "var(--font-jakarta)", fontWeight: 700, fontSize: "0.9375rem", cursor: loading ? "not-allowed" : "pointer", transition: "background-color 0.2s ease" }}
                         onMouseEnter={(e) => { if (!loading) (e.currentTarget as HTMLButtonElement).style.backgroundColor = "#094955"; }}
@@ -157,6 +167,7 @@ export default function AdminLoginPage() {
                     >
                         {loading ? "Signing in…" : (<><LogIn size={16} aria-hidden="true" /> Sign In</>)}
                     </button>
+                    </form>
                 </div>
 
                 <p style={{ textAlign: "center" as const, fontFamily: "var(--font-inter)", fontSize: "0.8125rem", color: "rgba(255,255,255,0.35)", marginTop: "1.5rem" }}>

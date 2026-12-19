@@ -2,7 +2,8 @@
 "use server";
 
 import { createClient } from "@/lib/supabase/server";
-import { escapeHtml } from "@/lib/spam-guard";
+import { escapeHtml, isValidEmail } from "@/lib/spam-guard";
+import { createPublicClient } from "@/lib/supabase/public";
 import { Resend } from "resend";
 import { uploadPrivateFile } from "@/lib/private-files-server";
 import { privateFileHref } from "@/lib/private-files";
@@ -19,7 +20,7 @@ export async function submitBankTransferAction(
     const amount = parseFloat(formData.get("amount") as string);
     const donation_type = formData.get("donation_type") as string;
     const frequency = formData.get("frequency") as string;
-    const campaign = formData.get("campaign") as string;
+    const campaign_id_raw = String(formData.get("campaign_id") ?? "").trim();
     const full_name = formData.get("full_name") as string;
     const email = formData.get("email") as string;
     const phone = formData.get("phone") as string;
@@ -28,6 +29,16 @@ export async function submitBankTransferAction(
     const dedication_type = formData.get("dedication_type") as string;
     const dedication_name = formData.get("dedication_name") as string;
     const dedication_message = formData.get("dedication_message") as string;
+
+    if (!Number.isFinite(amount) || amount <= 0 || amount > 1_000_000) {
+        return { success: false, error: "Please enter a valid donation amount." };
+    }
+    if (!full_name?.trim() || !isValidEmail(String(email ?? "").trim())) {
+        return { success: false, error: "Please check your name and email address." };
+    }
+
+    // Campaign: look it up ourselves from the id — never trust a name sent by the browser.
+    const { campaign, campaign_id } = await resolveCampaign(campaign_id_raw);
 
     if (!receipt || receipt.size === 0) {
         return { success: false, error: "Receipt is required." };
@@ -54,6 +65,7 @@ export async function submitBankTransferAction(
         donation_type,
         frequency,
         campaign,
+        campaign_id,
         payment_ref,
         receipt_url,
         gift_aid,
@@ -133,7 +145,7 @@ export async function submitBankTransferAction(
             ${is_dedication ? `<tr style="border-bottom: 1px solid #F3F4F6;"><td style="padding: 10px 0; color: #6B7280;">${escapeHtml(String(dedication_type ?? ""))}</td><td style="padding: 10px 0;">${escapeHtml(String(dedication_name ?? ""))}${dedication_message ? ` — "${escapeHtml(String(dedication_message ?? ""))}"` : ""}</td></tr>` : ""}
             <tr><td style="padding: 10px 0; color: #6B7280;">Receipt</td><td style="padding: 10px 0;"><a href="${privateFileHref(receipt_url, true)}" style="color: #0D5C6B; font-weight: 600;">View uploaded receipt (admin login required) →</a></td></tr>
           </table>
-          <p style="margin-top: 20px; font-size: 13px; color: #6B7280;">Please verify this transfer in your bank statement and update the donation status in the <a href="https://jaffnamuslimuk.org/admin" style="color: #0D5C6B;">admin dashboard</a>.</p>
+          <p style="margin-top: 20px; font-size: 13px; color: #6B7280;">Please verify this transfer in your bank statement and verify or reject it on the <a href="https://jaffnamuslimuk.org/admin/donations" style="color: #0D5C6B;">Donations page</a> in the admin.</p>
         </div>
       </div>
     `,
@@ -141,3 +153,17 @@ export async function submitBankTransferAction(
 
     return { success: true };
 }
+
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+async function resolveCampaign(id: string): Promise<{ campaign: string; campaign_id: string | null }> {
+    const general = { campaign: "General Fund", campaign_id: null };
+    if (!UUID_RE.test(id)) return general;
+    try {
+        const { data } = await createPublicClient().from("campaigns").select("id, title").eq("id", id).maybeSingle();
+        return data ? { campaign: data.title as string, campaign_id: data.id as string } : general;
+    } catch {
+        return general;
+    }
+}
+

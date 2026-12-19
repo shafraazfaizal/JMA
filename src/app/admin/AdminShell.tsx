@@ -4,30 +4,12 @@ import { usePathname, useRouter } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
 import { useState } from "react";
-import {
-    LayoutDashboard, Megaphone, Flag, Newspaper, PenSquare,
-    Calendar, TrendingUp, Image as ImageIcon, LogOut,
-    ExternalLink, ChevronLeft, ChevronRight, ClipboardList, Mail, FileText, Star, Brain,
-} from "lucide-react";
+import { LogOut, ExternalLink, ChevronLeft, ChevronRight } from "lucide-react";
+import { navItems } from "./admin-nav";
+import AdminMobileChrome from "./AdminMobileChrome";
 import { createClient } from "@/lib/supabase/client";
 
-const navItems = [
-    { href: "/admin", label: "Dashboard", icon: LayoutDashboard, exact: true },
-    { href: "/admin/announcements", label: "Announcements", icon: Megaphone },
-    { href: "/admin/campaigns", label: "Campaigns", icon: Flag },
-    { href: "/admin/news", label: "News & Newsletter", icon: Newspaper },
-    { href: "/admin/blog", label: "Blog", icon: PenSquare },
-    { href: "/admin/events", label: "Events", icon: Calendar },
-    { href: "/admin/impact", label: "Impact Page", icon: TrendingUp },
-    { href: "/admin/gallery", label: "Gallery", icon: ImageIcon },
-    { href: "/admin/project-requests", label: "Project Requests", icon: ClipboardList },
-    { href: "/admin/newsletter", label: "Subscribers", icon: Mail },
-    { href: "/admin/report-requests", label: "Report Requests", icon: FileText },
-    { href: "/admin/showcase", label: "Student Showcase", icon: Star },
-    { href: "/admin/quiz", label: "Monthly Quiz", icon: Brain },
-];
-
-export default function AdminShell({ children }: { children: React.ReactNode }) {
+export default function AdminShell({ children, pendingDonations = 0 }: { children: React.ReactNode; pendingDonations?: number }) {
     const pathname = usePathname();
     const router = useRouter();
     const [collapsed, setCollapsed] = useState(false);
@@ -48,6 +30,7 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
 
             {/* ── Sidebar ── */}
             <aside
+                className="jma-admin-sidebar"
                 style={{
                     width: sidebarWidth,
                     flexShrink: 0,
@@ -164,15 +147,26 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
                                     (e.currentTarget as HTMLAnchorElement).style.backgroundColor = "transparent";
                                 }}
                             >
-                                <Icon
-                                    size={17}
-                                    style={{ color: isActive ? "#C9A84C" : "rgba(255,255,255,0.5)", flexShrink: 0 }}
-                                    aria-hidden="true"
-                                />
+                                <span style={{ position: "relative", display: "flex", flexShrink: 0 }}>
+                                    <Icon
+                                        size={17}
+                                        style={{ color: isActive ? "#C9A84C" : "rgba(255,255,255,0.5)", flexShrink: 0 }}
+                                        aria-hidden="true"
+                                    />
+                                    {collapsed && href === "/admin/donations" && pendingDonations > 0 && (
+                                        <span aria-hidden="true" style={{ position: "absolute", top: -3, right: -4, width: 8, height: 8, borderRadius: "50%", backgroundColor: "#C9A84C" }} />
+                                    )}
+                                </span>
                                 {!collapsed && (
                                     <span style={{ opacity: collapsed ? 0 : 1, transition: "opacity 0.2s ease" }}>
                                         {label}
                                     </span>
+                                )}
+                                {!collapsed && href === "/admin/donations" && pendingDonations > 0 && (
+                                    <span aria-label={`${pendingDonations} awaiting check`} style={{
+                                        marginLeft: "auto", minWidth: 20, padding: "0 6px", borderRadius: 9999, lineHeight: "20px", textAlign: "center",
+                                        backgroundColor: "#C9A84C", color: "#073D47", fontSize: "0.6875rem", fontWeight: 700,
+                                    }}>{pendingDonations > 99 ? "99+" : pendingDonations}</span>
                                 )}
                             </Link>
                         );
@@ -247,9 +241,12 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
             </aside>
 
             {/* ── Main content ── */}
-            <main style={{ flex: 1, minWidth: 0, padding: "2.5rem", transition: "all 0.25s ease" }}>
+            <main className="jma-admin-main" style={{ flex: 1, minWidth: 0, padding: "2.5rem", transition: "all 0.25s ease" }}>
                 {children}
             </main>
+
+            {/* Phones / installed admin app: top bar + glass tab bar + menu */}
+            <AdminMobileChrome pathname={pathname ?? "/admin"} pendingDonations={pendingDonations} onLogout={handleLogout} />
         </div>
     );
 }

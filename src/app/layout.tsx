@@ -51,6 +51,13 @@ export const metadata: Metadata = {
     index: true,
     follow: true,
   },
+  // App identity (manifest, Home Screen icon + name). Set here rather than as
+  // hard-coded <head> tags so /admin can swap in its own "JMA Admin" app.
+  manifest: "/manifest.json",
+  icons: {
+    apple: [{ url: "/icons/apple-touch-icon.png", sizes: "180x180" }],
+  },
+  appleWebApp: { title: "JMA UK" },
 };
 
 export default function RootLayout({
@@ -74,15 +81,12 @@ export default function RootLayout({
         />
         <script dangerouslySetInnerHTML={{ __html: STANDALONE_SCRIPT }} />
         {/* PWA */}
-        <link rel="manifest" href="/manifest.json" />
         <meta name="theme-color" content="#073D47" />
-        <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png" />
         {APPLE_SPLASH_SCREENS.map((s) => (
           <link key={s.href} rel="apple-touch-startup-image" media={s.media} href={s.href} />
         ))}
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-        <meta name="apple-mobile-web-app-title" content="JMA UK" />
         <meta name="mobile-web-app-capable" content="yes" />
       </head>
       <body style={{ fontFamily: "var(--font-inter)", margin: 0 }}>

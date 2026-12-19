@@ -1,12 +1,27 @@
-// Server layout for /admin. Its only job: keep EVERY admin page live
-// (rendered on each request, never cached), even though some admin pages read
-// data through the cached public client. The UI is unchanged — it lives in
-// AdminShell (client component: sidebar, navigation, sign-out).
+// Server layout for /admin.
+// - Keeps EVERY admin page live (rendered per request, never cached).
+// - Gives the admin area its own installable app ("JMA Admin"): its own
+//   manifest, Home Screen icon and name, separate from the public JMA UK app.
+// - Reads the number of donations waiting to be checked for the nav badge.
+// The UI (sidebar on desktop, top bar + tabs on phones) lives in AdminShell.
 
+import type { Metadata } from "next";
 import AdminShell from "./AdminShell";
+import { getPendingDonationCount } from "@/lib/admin/donations";
 
 export const dynamic = "force-dynamic";
 
-export default function AdminLayout({ children }: { children: React.ReactNode }) {
-    return <AdminShell>{children}</AdminShell>;
+export const metadata: Metadata = {
+    title: { absolute: "JMA Admin", template: "%s · JMA Admin" },
+    manifest: "/admin.webmanifest",
+    icons: {
+        apple: [{ url: "/icons/admin/apple-touch-icon.png", sizes: "180x180" }],
+    },
+    appleWebApp: { title: "JMA Admin" },
+    robots: { index: false, follow: false },
+};
+
+export default async function AdminLayout({ children }: { children: React.ReactNode }) {
+    const pendingDonations = await getPendingDonationCount();
+    return <AdminShell pendingDonations={pendingDonations}>{children}</AdminShell>;
 }
