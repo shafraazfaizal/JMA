@@ -5,7 +5,7 @@
     "description": "The official app for the Jaffna Muslim Association UK — prayer times, news, events, community and more.",
     "lang": "en-GB",
     "dir": "ltr",
-    "start_url": "/",
+    "start_url": "/?source=pwa",
     "scope": "/",
     "display": "standalone",
     "display_override": ["standalone"],

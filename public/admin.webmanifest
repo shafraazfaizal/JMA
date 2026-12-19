@@ -5,7 +5,7 @@
     "description": "Admin dashboard for the Jaffna Muslim Association UK website — donations, campaigns, news, events and more.",
     "lang": "en-GB",
     "dir": "ltr",
-    "start_url": "/admin",
+    "start_url": "/admin?source=pwa",
     "scope": "/admin",
     "display": "standalone",
     "display_override": ["standalone"],
