@@ -28,7 +28,15 @@ export default function HomePrayerStrip() {
                     .hps-link-mobile { min-height: 44px; }
                     .hps-link-desktop { display: none !important; }
                 }
-                @media (min-width: 1025px) { .hps-link-mobile { display: none !important; } }
+                @media (min-width: 1025px) {
+                    .hps-link-mobile { display: none !important; }
+                    /* Line the label + city picker up exactly with the row of time cards:
+                       label (18px) + gap (6px) + picker (44px) = 68px = card height. */
+                    .hps-wrap { align-items: start; }
+                    .hps-label { line-height: 18px; margin-bottom: 6px !important; }
+                    .hps-item { height: 68px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; }
+                    .hps-link-desktop { height: 68px; }
+                }
                 @media (max-width: 480px) {
                     .hps-times { gap: 0.3rem; }
                     .hps-item { padding: 0.5rem 0.15rem !important; }
@@ -39,7 +47,7 @@ export default function HomePrayerStrip() {
             <div className="hps-wrap">
                 <div className="hps-head">
                     <div>
-                        <p style={{ fontFamily: "var(--font-inter)", fontWeight: 700, fontSize: "0.75rem", letterSpacing: "0.1em", textTransform: "uppercase", color: "#C9A84C", margin: "0 0 0.375rem" }}>
+                        <p className="hps-label" style={{ fontFamily: "var(--font-inter)", fontWeight: 700, fontSize: "0.75rem", letterSpacing: "0.1em", textTransform: "uppercase", color: "#C9A84C", margin: "0 0 0.375rem" }}>
                             Prayer times today
                         </p>
                         <PrayerLocationPicker location={location} id="home-prayer-location" />
