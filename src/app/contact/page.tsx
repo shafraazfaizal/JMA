@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useEffect, useRef, useState, useTransition } from "react";
 import {
     Mail, Phone, MapPin, Send, CheckCircle,
     AlertCircle, Clock, MessageSquare,
@@ -62,6 +62,10 @@ export default function ContactPage() {
     const [isPending, startTransition] = useTransition();
     const [submitted, setSubmitted] = useState(false);
     const [serverError, setServerError] = useState("");
+    // Anti-spam: hidden honeypot field + when the form was opened.
+    const [honeypot, setHoneypot] = useState("");
+    const startedAt = useRef(0);
+    useEffect(() => { startedAt.current = Date.now(); }, []);
 
     const set = <K extends keyof FormData>(k: K, v: FormData[K]) =>
         setForm((p) => ({ ...p, [k]: v }));
@@ -81,7 +85,7 @@ export default function ContactPage() {
         if (!validate()) return;
         setServerError("");
         startTransition(async () => {
-            const result = await sendContactAction(form);
+            const result = await sendContactAction({ ...form, website: honeypot, startedAt: startedAt.current });
             if (result.success) {
                 setSubmitted(true);
             } else {
@@ -244,6 +248,12 @@ export default function ContactPage() {
                                         <p style={{ fontFamily: "var(--font-inter)", fontSize: "0.875rem", color: "#DC2626", margin: 0 }}>{serverError}</p>
                                     </div>
                                 )}
+
+                                {/* Honeypot — invisible to people, bots fill it in */}
+                                <div aria-hidden="true" style={{ position: "absolute", left: "-10000px", width: 1, height: 1, overflow: "hidden" }}>
+                                    <label htmlFor="contact-website">Website</label>
+                                    <input id="contact-website" type="text" tabIndex={-1} autoComplete="off" value={honeypot} onChange={(e) => setHoneypot(e.target.value)} />
+                                </div>
 
                                 {/* Submit */}
                                 <button
