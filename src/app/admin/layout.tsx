@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     icons: {
         apple: [{ url: "/icons/admin/apple-touch-icon.png", sizes: "180x180" }],
     },
-    appleWebApp: { title: "JMA Admin" },
+    other: { "apple-mobile-web-app-title": "JMA Admin" }, // not appleWebApp — see root layout
     robots: { index: false, follow: false },
 };
 
