@@ -3,6 +3,7 @@
 import { usePathname } from "next/navigation";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+import AppShell from "@/components/app-shell/AppShell";
 
 export default function PublicChrome({ children }: { children: React.ReactNode }) {
     const pathname = usePathname();
@@ -16,11 +17,14 @@ export default function PublicChrome({ children }: { children: React.ReactNode }
 
     // No paddingTop here — the Navbar is a floating pill (fixed, top: 0.875rem)
     // that overlays the page content/hero rather than pushing it down.
+    // In the installed app (Home Screen), the website Navbar/Footer are hidden
+    // by CSS (.web-only) and the native AppShell (top bar + tabs) is shown.
     return (
         <>
-            <Navbar />
+            <div className="web-only"><Navbar /></div>
             {children}
-            <Footer />
+            <div className="web-only"><Footer /></div>
+            <AppShell />
         </>
     );
 }

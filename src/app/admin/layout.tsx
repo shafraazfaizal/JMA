@@ -44,7 +44,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     const sidebarWidth = collapsed ? "68px" : "260px";
 
     return (
-        <div style={{ minHeight: "100vh", backgroundColor: "#F9FAFB", display: "flex", fontFamily: "var(--font-inter)" }}>
+        <div className="admin-shell-root" style={{ minHeight: "100vh", backgroundColor: "#F9FAFB", display: "flex", fontFamily: "var(--font-inter)" }}>
 
             {/* ── Sidebar ── */}
             <aside
