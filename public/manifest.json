@@ -1,24 +1,46 @@
 {
+    "id": "/",
     "name": "Jaffna Muslim Association UK",
     "short_name": "JMA UK",
-    "description": "The official app for the Jaffna Muslim Association UK — news, events, community and more.",
+    "description": "The official app for the Jaffna Muslim Association UK — prayer times, news, events, community and more.",
+    "lang": "en-GB",
+    "dir": "ltr",
     "start_url": "/",
+    "scope": "/",
     "display": "standalone",
+    "display_override": ["standalone"],
     "orientation": "portrait",
-    "background_color": "#073D47",
+    "background_color": "#F5F0E1",
     "theme_color": "#073D47",
+    "categories": ["lifestyle", "social", "news"],
     "icons": [
+        { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+        { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+        { "src": "/icons/maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+        { "src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    ],
+    "shortcuts": [
         {
-            "src": "/icons/icon-192.png",
-            "sizes": "192x192",
-            "type": "image/png",
-            "purpose": "any maskable"
+            "name": "Prayer Times",
+            "short_name": "Prayer",
+            "url": "/prayer-times",
+            "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
         },
         {
-            "src": "/icons/icon-512.png",
-            "sizes": "512x512",
-            "type": "image/png",
-            "purpose": "any maskable"
+            "name": "Donate",
+            "url": "/donate",
+            "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+        },
+        {
+            "name": "Newsletter Quiz",
+            "short_name": "Quiz",
+            "url": "/quiz",
+            "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+        },
+        {
+            "name": "Events",
+            "url": "/events",
+            "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
         }
     ]
 }
