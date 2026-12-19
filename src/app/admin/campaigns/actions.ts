@@ -33,6 +33,7 @@ export async function createCampaignAction(formData: FormData) {
 
     // Refresh cached data on every page that shows campaigns
     revalidatePath("/campaigns");
+    revalidatePath("/donate"); // campaign list in the donate form
     revalidatePath("/");
     revalidatePath("/admin/campaigns");
 
@@ -60,6 +61,7 @@ export async function updateCampaignAction(id: string, formData: FormData) {
     await updateCampaign(id, input);
 
     revalidatePath("/campaigns");
+    revalidatePath("/donate"); // campaign list in the donate form
     revalidatePath(`/campaigns/${formData.get("slug")}`);
     revalidatePath("/");
     revalidatePath("/admin/campaigns");
@@ -71,6 +73,7 @@ export async function deleteCampaignAction(id: string) {
     await deleteCampaign(id);
 
     revalidatePath("/campaigns");
+    revalidatePath("/donate"); // campaign list in the donate form
     revalidatePath("/");
     revalidatePath("/admin/campaigns");
 }
