@@ -65,6 +65,7 @@ export const navLinks: NavItem[] = [
   {
     label: "Community",
     items: [
+      { label: "Prayer Times", href: "/prayer-times" },
       { label: "Student Showcase", href: "/community/showcase" },
       { label: "Monthly Quiz", href: "/community/quiz" },
       { label: "Membership", href: "/membership" },

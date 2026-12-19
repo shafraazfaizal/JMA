@@ -8,6 +8,7 @@
 //   per request.
 
 import { cache } from "react";
+import { unstable_rethrow } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 
 export interface QuizPromo {
@@ -45,6 +46,9 @@ export const getOpenQuizPromo = cache(async (): Promise<QuizPromo | null> => {
             closes_at: String(quiz.closes_at),
         };
     } catch (err) {
+        // Let Next.js's own internal signals (e.g. "this page is dynamic") through;
+        // only real errors are swallowed, so the homepage still never breaks.
+        unstable_rethrow(err);
         console.error("[quiz-promo]", err instanceof Error ? err.message : err);
         return null;
     }
