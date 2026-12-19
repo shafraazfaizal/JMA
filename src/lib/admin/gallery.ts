@@ -1,4 +1,5 @@
 import { createClient } from "@/lib/supabase/server";
+import { createPublicClient } from "@/lib/supabase/public";
 import type { DBGalleryAlbum, DBGalleryAlbumPhoto, GalleryAlbumWithPhotos } from "@/types/gallery-database";
 
 export { extractYouTubeId, getYouTubeThumbnail, getYouTubeEmbedUrl, getYouTubeWatchUrl } from "@/lib/admin/gallery-utils";
@@ -8,7 +9,7 @@ export { extractYouTubeId, getYouTubeThumbnail, getYouTubeEmbedUrl, getYouTubeWa
 // ============================================
 
 export async function getAllAlbums(): Promise<GalleryAlbumWithPhotos[]> {
-    const supabase = await createClient();
+    const supabase = createPublicClient();
 
     const { data: albums, error } = await supabase
         .from("gallery_albums")

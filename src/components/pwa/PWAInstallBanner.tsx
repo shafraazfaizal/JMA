@@ -24,7 +24,12 @@ export default function PWAInstallBanner() {
         if (localStorage.getItem("pwa-banner-dismissed")) return;
 
         // Check if already running as installed PWA
-        if (window.matchMedia("(display-mode: standalone)").matches) return;
+        // Already running as the installed app → never offer to install.
+        if (
+            document.documentElement.hasAttribute("data-standalone") ||
+            window.matchMedia("(display-mode: standalone)").matches ||
+            (navigator as Navigator & { standalone?: boolean }).standalone === true
+        ) return;
 
         const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
 

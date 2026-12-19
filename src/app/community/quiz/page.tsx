@@ -1,5 +1,6 @@
 // src/app/community/quiz/page.tsx
 import { getActiveQuizSession, getLatestPublishedQuizSession } from "@/lib/admin/quiz";
+import { safe } from "@/lib/safe-data";
 import { getPublishedQuizzes } from "@/lib/newsletter-quiz/server";
 import { getQuizState, formatLondonDateTime } from "@/lib/newsletter-quiz/utils";
 import QuizTabs, { type NewsletterQuizCard } from "@/components/community/QuizTabs";
@@ -8,8 +9,8 @@ export const revalidate = 60;
 
 export default async function QuizPage() {
     const [activeSession, latestWinner, newsletterRows] = await Promise.all([
-        getActiveQuizSession(),
-        getLatestPublishedQuizSession(),
+        safe(getActiveQuizSession(), null, "active quiz session"),
+        safe(getLatestPublishedQuizSession(), null, "latest quiz winner"),
         getPublishedQuizzes(),
     ]);
 

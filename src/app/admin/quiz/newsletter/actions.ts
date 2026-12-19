@@ -15,6 +15,7 @@ function revalidateQuizPages(quizId?: string) {
     revalidatePath("/admin/quiz/newsletter");
     if (quizId) revalidatePath(`/admin/quiz/newsletter/${quizId}/responses`);
     revalidatePath("/community/quiz");
+    revalidatePath("/"); // homepage "Read & Win" highlight + slide-in card
 }
 
 export async function createNewsletterQuizAction(input: NewsletterQuizInput): Promise<Result> {

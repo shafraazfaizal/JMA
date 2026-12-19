@@ -1,4 +1,5 @@
 import { createClient } from "@/lib/supabase/server";
+import { createPublicClient } from "@/lib/supabase/public";
 import type { DBCampaign, DBCampaignUpdate } from "@/types/database";
 
 // ============================================
@@ -6,7 +7,7 @@ import type { DBCampaign, DBCampaignUpdate } from "@/types/database";
 // ============================================
 
 export async function getAllCampaigns(): Promise<DBCampaign[]> {
-    const supabase = await createClient();
+    const supabase = createPublicClient();
     const { data, error } = await supabase
         .from("campaigns")
         .select("*")
@@ -20,7 +21,7 @@ export async function getAllCampaigns(): Promise<DBCampaign[]> {
 }
 
 export async function getCampaignBySlug(slug: string): Promise<DBCampaign | null> {
-    const supabase = await createClient();
+    const supabase = createPublicClient();
     const { data, error } = await supabase
         .from("campaigns")
         .select("*")
@@ -50,7 +51,7 @@ export async function getCampaignById(id: string): Promise<DBCampaign | null> {
 }
 
 export async function getCampaignUpdates(campaignId: string): Promise<DBCampaignUpdate[]> {
-    const supabase = await createClient();
+    const supabase = createPublicClient();
     const { data, error } = await supabase
         .from("campaign_updates")
         .select("*")
