@@ -299,3 +299,59 @@ h6 {
 ::-webkit-scrollbar-thumb:hover {
   background: var(--color-teal-500);
 }
+
+
+/* ══════════════════════════════════════════════════════════════════════
+   INSTALLED APP (Home Screen) — native app shell
+   <html data-standalone> is set before first paint by layout.tsx.
+   Nothing below affects visitors using a normal browser.
+   ══════════════════════════════════════════════════════════════════════ */
+
+/* App-only UI is hidden in the browser; website chrome is hidden in the app */
+html:not([data-standalone]) .app-only { display: none !important; }
+html[data-standalone] .web-only { display: none !important; }
+
+/* Landscape on notched iPhones (viewport-fit=cover): keep content off the notch */
+body {
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+}
+
+html[data-standalone] {
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;       /* no rubber-band bounce revealing white */
+  background-color: #073D47;         /* behind the status bar / during overscroll */
+}
+html[data-standalone] body {
+  overscroll-behavior-y: none;
+  touch-action: manipulation;        /* no double-tap zoom delay */
+  /* Pages leave room for the website's floating navbar; in the app the top bar
+     also covers the iPhone status bar, so shift content down by exactly that. */
+  padding-top: env(safe-area-inset-top, 0px);
+}
+/* 16px+ inputs: iOS won't zoom the page when a field is tapped */
+html[data-standalone] input,
+html[data-standalone] select,
+html[data-standalone] textarea {
+  font-size: max(16px, 1em);
+}
+/* App bars: not selectable, no long-press callout */
+html[data-standalone] .app-chrome {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+/* Native-feeling press feedback */
+.app-press { transition: transform 0.12s ease, opacity 0.12s ease; }
+.app-press:active { transform: scale(0.92); opacity: 0.75; }
+.app-press-row:active { background-color: #F3F4F6; }
+
+/* Floating cards sit above the tab bar in the app */
+html[data-standalone] .jma-quiz-promo {
+  bottom: calc(76px + env(safe-area-inset-bottom, 0px)) !important;
+}
+/* Admin in the app: keep clear of the translucent status bar */
+html[data-standalone] .admin-shell-root {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
