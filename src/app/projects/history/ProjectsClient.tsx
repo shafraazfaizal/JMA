@@ -884,7 +884,7 @@ export default function ProjectsClient({ yearGroups, stats }: Props) {
                         lineHeight: 1.6,
                     }}
                 >
-                    All figures sourced directly from JMA UK's official project reports.
+                    All figures sourced directly from JMA UK&apos;s official project reports.
                     GBP reflects UK fundraising; LKR reflects in-country disbursements.
                 </div>
             </div>

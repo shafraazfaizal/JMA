@@ -264,7 +264,7 @@ export default function ShowcaseClient({ submissions }: { submissions: PublicSho
                                     Submission Received! 🎉
                                 </h3>
                                 <p style={{ fontFamily: "var(--font-inter)", fontSize: "0.9375rem", color: "#6B7280", lineHeight: 1.6, maxWidth: "400px", margin: "0 auto 1.5rem" }}>
-                                    Jazakallahu Khayran! We've sent a confirmation to your email. Our team will review the submission and publish it shortly Insha Allah.
+                                    Jazakallahu Khayran! We&apos;ve sent a confirmation to your email. Our team will review the submission and publish it shortly Insha Allah.
                                 </p>
                                 <button
                                     onClick={() => { setForm(emptyForm); setSubmitted(false); setShowForm(false); }}
@@ -279,7 +279,7 @@ export default function ShowcaseClient({ submissions }: { submissions: PublicSho
                                     Share Your Work
                                 </h2>
                                 <p style={{ fontFamily: "var(--font-inter)", fontSize: "0.9375rem", color: "#6B7280", marginBottom: "2rem" }}>
-                                    Fill in the form below and we'll review your submission before publishing it.
+                                    Fill in the form below and we&apos;ll review your submission before publishing it.
                                 </p>
 
                                 {/* Category selector */}
@@ -466,7 +466,7 @@ export default function ShowcaseClient({ submissions }: { submissions: PublicSho
                                             style={{ marginTop: "3px", flexShrink: 0, width: "16px", height: "16px" }}
                                         />
                                         <span style={{ fontFamily: "var(--font-inter)", fontSize: "0.875rem", color: "#374151", lineHeight: 1.5 }}>
-                                            Display child's first name on the published submission (uncheck to publish as Anonymous).
+                                            Display child&apos;s first name on the published submission (uncheck to publish as Anonymous).
                                         </span>
                                     </label>
                                 </div>
