@@ -4,7 +4,7 @@
 // Adds a `feed_type` field so the AnnouncementPanel can render
 // the correct Lucide icon per entry.
 
-import { createClient } from "@/lib/supabase/server";
+import { createPublicClient } from "@/lib/supabase/public";
 import type { DBHeroAnnouncement } from "@/types/announcement-types";
 import { getOpenQuizPromo } from "@/lib/newsletter-quiz/promo";
 
@@ -34,7 +34,7 @@ function makeAuto(
 }
 
 export async function getAnnouncementFeed(): Promise<FeedAnnouncement[]> {
-    const supabase = await createClient();
+    const supabase = createPublicClient();
 
     const [
         { data: manualAnnouncements },

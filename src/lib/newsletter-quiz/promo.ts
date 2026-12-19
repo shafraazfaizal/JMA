@@ -9,7 +9,7 @@
 
 import { cache } from "react";
 import { unstable_rethrow } from "next/navigation";
-import { createClient } from "@/lib/supabase/server";
+import { createPublicClient } from "@/lib/supabase/public";
 
 export interface QuizPromo {
     slug: string;
@@ -21,7 +21,7 @@ export interface QuizPromo {
 
 export const getOpenQuizPromo = cache(async (): Promise<QuizPromo | null> => {
     try {
-        const supabase = await createClient();
+        const supabase = createPublicClient();
         const nowIso = new Date().toISOString();
         // select("*") on purpose: works both before and after the
         // show_homepage_promo column exists (the table holds no secrets).

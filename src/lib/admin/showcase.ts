@@ -1,5 +1,6 @@
 // src/lib/admin/showcase.ts
 import { createClient, createServiceClient } from "@/lib/supabase/server";
+import { createPublicClient } from "@/lib/supabase/public";
 import type { DBShowcaseSubmission, ShowcaseCategory, ShowcaseStatus } from "@/types/database";
 
 // What the public showcase page receives: no parent details or admin fields
@@ -36,7 +37,7 @@ export async function getAllShowcaseSubmissions(): Promise<DBShowcaseSubmission[
 export async function getPublishedShowcaseSubmissions(
     category?: ShowcaseCategory
 ): Promise<PublicShowcaseSubmission[]> {
-    const supabase = await createClient();
+    const supabase = createPublicClient();
     let query = supabase
         .from("student_showcase_submissions")
         .select("id, child_name, age_group, category, title, description, file_url, file_type, show_name, status, published_at, created_at")

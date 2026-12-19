@@ -1,8 +1,9 @@
 import { createClient } from "@/lib/supabase/server";
+import { createPublicClient } from "@/lib/supabase/public";
 import type { DBHeroAnnouncement } from "@/types/announcement-types";
 
 export async function getActiveAnnouncements(): Promise<DBHeroAnnouncement[]> {
-    const supabase = await createClient();
+    const supabase = createPublicClient();
     const { data, error } = await supabase
         .from("hero_announcements")
         .select("*")

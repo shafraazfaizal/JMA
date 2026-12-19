@@ -1,9 +1,9 @@
 // src/lib/admin/featured-media.ts
-import { createClient } from "@/lib/supabase/server";
+import { createPublicClient } from "@/lib/supabase/public";
 import type { FeaturedMediaItem } from "@/components/sections/MediaShowcase";
 
 export async function getFeaturedMedia(): Promise<FeaturedMediaItem[]> {
-    const supabase = await createClient();
+    const supabase = createPublicClient();
 
     // Fetch featured albums with their photos as fallback for cover
     const { data: albums, error } = await supabase

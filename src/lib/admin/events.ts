@@ -1,4 +1,5 @@
 import { createClient } from "@/lib/supabase/server";
+import { createPublicClient } from "@/lib/supabase/public";
 import type { DBEvent, DBEventRSVP } from "@/types/database";
 
 export { slugify, isEventPast } from "@/lib/admin/events-utils";
@@ -8,7 +9,7 @@ export { slugify, isEventPast } from "@/lib/admin/events-utils";
 // ============================================
 
 export async function getAllEvents(): Promise<DBEvent[]> {
-    const supabase = await createClient();
+    const supabase = createPublicClient();
     const { data, error } = await supabase
         .from("events")
         .select("*")
@@ -22,7 +23,7 @@ export async function getAllEvents(): Promise<DBEvent[]> {
 }
 
 export async function getEventBySlug(slug: string): Promise<DBEvent | null> {
-    const supabase = await createClient();
+    const supabase = createPublicClient();
     const { data, error } = await supabase
         .from("events")
         .select("*")
