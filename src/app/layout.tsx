@@ -3,6 +3,7 @@ import "./globals.css";
 import PublicChrome from "@/components/layout/PublicChrome";
 import PWAInstallBanner from "@/components/pwa/PWAInstallBanner";
 import PWAUpdatePrompt from "@/components/pwa/PWAUpdatePrompt";
+import StandaloneSync from "@/components/pwa/StandaloneSync";
 import { APPLE_SPLASH_SCREENS } from "@/lib/pwa/splash-screens";
 
 // viewport-fit=cover lets the app's teal top bar run under the iPhone notch;
@@ -15,7 +16,13 @@ export const viewport: Viewport = {
 
 // Runs before first paint: marks <html data-standalone> when JMA is opened
 // from the Home Screen, so the app shell shows with no flicker.
-const STANDALONE_SCRIPT = `try{if(window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone===true){document.documentElement.setAttribute("data-standalone","")}}catch(e){}`;
+// Runs before first paint: marks <html data-standalone> when opened from the
+// Home Screen. Several signals, because iOS doesn't always report all of them:
+//  - display-mode: standalone / fullscreen (Android, desktop, newer iOS)
+//  - navigator.standalone (iOS)
+//  - ?source=pwa from the manifest start_url, remembered for this app session
+// StandaloneSync (client) re-checks after hydration and keeps it in place.
+const STANDALONE_SCRIPT = `try{var d=document.documentElement,s=window.sessionStorage;if(/[?&]source=pwa(&|$)/.test(location.search)){s.setItem("jma-app","1")}if(window.matchMedia("(display-mode: standalone)").matches||window.matchMedia("(display-mode: fullscreen)").matches||window.navigator.standalone===true||s.getItem("jma-app")==="1"){d.setAttribute("data-standalone","")}}catch(e){}`;
 
 export const metadata: Metadata = {
   title: {
@@ -57,7 +64,9 @@ export const metadata: Metadata = {
   icons: {
     apple: [{ url: "/icons/apple-touch-icon.png", sizes: "180x180" }],
   },
-  appleWebApp: { title: "JMA UK" },
+  // NOT `appleWebApp` — Next would add a second status-bar tag ("default"),
+  // which overrides our black-translucent one and breaks the app look on iPhone.
+  other: { "apple-mobile-web-app-title": "JMA UK" },
 };
 
 export default function RootLayout({
@@ -93,6 +102,7 @@ export default function RootLayout({
         <PublicChrome>{children}</PublicChrome>
         <PWAInstallBanner />
         <PWAUpdatePrompt />
+        <StandaloneSync />
       </body>
     </html>
   );
