@@ -175,7 +175,7 @@ export default function QuizClient({
 
                             <div style={{ backgroundColor: "#EFF6FF", borderRadius: "0.75rem", border: "1px solid #BFDBFE", padding: "1rem 1.25rem" }}>
                                 <p style={{ fontFamily: "var(--font-inter)", fontSize: "0.875rem", color: "#1D4ED8", lineHeight: 1.6, margin: 0 }}>
-                                    <strong>How it works:</strong> Register below, receive a confirmation email, and we'll send you the Zoom link 24–48 hours before the quiz. The quiz is hosted live on Zoom using Kahoot — fun and interactive for all ages!
+                                    <strong>How it works:</strong> Register below, receive a confirmation email, and we&apos;ll send you the Zoom link 24–48 hours before the quiz. The quiz is hosted live on Zoom using Kahoot — fun and interactive for all ages!
                                 </p>
                             </div>
                         </div>
@@ -274,7 +274,7 @@ export default function QuizClient({
                             Registration Coming Soon
                         </h2>
                         <p style={{ fontFamily: "var(--font-inter)", fontSize: "0.9375rem", color: "#6B7280", lineHeight: 1.6, maxWidth: "420px", margin: "0 auto" }}>
-                            The next quiz registration window isn't open yet. Check back soon or follow our announcements to be the first to know Insha Allah.
+                            The next quiz registration window isn&apos;t open yet. Check back soon or follow our announcements to be the first to know Insha Allah.
                         </p>
                     </div>
                 )}

@@ -1,0 +1,60 @@
+# CI — runs on every pull request into dev or main, and on every push to them.
+# A PR can only be merged when the "CI / checks" job is green
+# (once branch protection is switched on in GitHub settings).
+#
+# No secrets are needed: the build uses harmless placeholder values, so it
+# proves the code compiles and every page builds, without touching the real
+# database, Stripe or Resend.
+
+name: CI
+
+on:
+  pull_request:
+    branches: [dev, main]
+  push:
+    branches: [dev, main]
+
+# A newer push to the same branch cancels the older, still-running check.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+      # Placeholders only — CI never talks to real services.
+      NEXT_PUBLIC_SUPABASE_URL: "http://127.0.0.1:54321"
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: "ci-placeholder-anon-key"
+      SUPABASE_SERVICE_ROLE_KEY: "ci-placeholder-service-key"
+      RESEND_API_KEY: "re_ci_placeholder"
+      STRIPE_SECRET_KEY: "sk_test_ci_placeholder"
+
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies (exactly as locked)
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Type check
+        run: npm run typecheck
+
+      - name: Production build
+        run: npm run build

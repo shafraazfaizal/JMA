@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence, useMotionValue, useTransform, animate } from "framer-motion";
 
@@ -39,20 +39,20 @@ function GoldParticle({ delay, x, size, duration, drift }: {
     );
 }
 
+
+// Pre-seeded, deterministic particle values so server and client render
+// identically (no Math.random → no hydration mismatch on iOS).
+const PARTICLES = Array.from({ length: 30 }, (_, i) => ({
+    id: i,
+    delay: i * 0.3,
+    x: ((i * 37 + 11) % 100),
+    size: 1 + ((i * 13) % 30) / 10,
+    duration: 6 + ((i * 7) % 80) / 10,
+    drift: ((i * 17) % 100) / 100,
+}));
+
 export default function LaunchReveal() {
     const [phase, setPhase] = useState<"intro" | "reveal" | "stats" | "cta" | "launching" | "done">("intro");
-    // Pre-seed all random values so server and client render identically
-    const particles = useRef(
-        Array.from({ length: 30 }, (_, i) => ({
-            id: i,
-            delay: i * 0.3,
-            x: ((i * 37 + 11) % 100),
-            size: 1 + ((i * 13) % 30) / 10,
-            duration: 6 + ((i * 7) % 80) / 10,
-            drift: ((i * 17) % 100) / 100,
-        }))
-    );
-
     useEffect(() => {
         // Lock body scroll while reveal is showing
         document.body.style.overflow = "hidden";
@@ -96,7 +96,7 @@ export default function LaunchReveal() {
                 >
                     {/* Particles */}
                     <div style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
-                        {particles.current.map(({ id, delay, x, size, duration, drift }) => (
+                        {PARTICLES.map(({ id, delay, x, size, duration, drift }) => (
                             <GoldParticle key={id} delay={delay} x={x} size={size} duration={duration} drift={drift} />
                         ))}
                     </div>

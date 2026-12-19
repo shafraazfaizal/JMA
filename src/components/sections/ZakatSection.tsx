@@ -257,8 +257,8 @@ export default function ZakatSection() {
                                 marginBottom: "0.5rem",
                             }}
                         >
-                            "Take from their wealth a charity by which you purify them and
-                            cause them increase."
+                            &quot;Take from their wealth a charity by which you purify them and
+                            cause them increase.&quot;
                         </p>
                         <p
                             style={{
