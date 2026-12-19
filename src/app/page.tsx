@@ -23,6 +23,7 @@ import { getAllCampaigns } from "@/lib/admin/campaigns";
 import { getFeaturedMedia } from "@/lib/admin/featured-media";
 import { getOpenQuizPromo } from "@/lib/newsletter-quiz/promo";
 import QuizPromoCard from "@/components/home/QuizPromoCard";
+import HomePrayerStrip from "@/components/prayer/HomePrayerStrip";
 
 export const revalidate = 60;
 
@@ -53,6 +54,7 @@ export default async function HomePage() {
             {/* Full homepage underneath — already at top, no navigation needed */}
             <main>
                 <HeroSection announcements={announcements} featuredMedia={featuredMedia} />
+                <HomePrayerStrip />
                 <div style={{ paddingTop: "20px" }} />
                 <CampaignBanner campaign={bannerCampaign} />
                 <DonationSection />
