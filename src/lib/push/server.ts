@@ -156,14 +156,3 @@ export async function sendPushNotification(msg: PushMessage): Promise<PushResult
     return result;
 }
 
-/** Send to a single device (the "Send me a test" button). Not logged. */
-export async function sendPushToEndpoint(endpoint: string, title: string, body: string, url: string): Promise<boolean> {
-    if (!isPushConfigured()) return false;
-    setVapid();
-    const db = createServiceRoleClient();
-    const { data } = await db.from("push_subscriptions").select("id, endpoint, p256dh, auth, failure_count").eq("endpoint", endpoint).maybeSingle();
-    if (!data) return false;
-    const r = await deliver(data as SubRow, JSON.stringify({ title, body, url, tag: "jma-test" }));
-    if (r === "gone") await db.from("push_subscriptions").delete().eq("id", data.id);
-    return r === "ok";
-}
