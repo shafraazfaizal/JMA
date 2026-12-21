@@ -9,7 +9,6 @@ import {
     getPushTopicsAction,
     removePushSubscriptionAction,
     savePushSubscriptionAction,
-    sendTestPushAction,
 } from "./actions";
 
 export type PushState =
@@ -142,18 +141,6 @@ export function usePush() {
         }
     }, [topics, disable]);
 
-    const sendTest = useCallback(async () => {
-        setError(""); setBusy(true);
-        try {
-            const sub = await (reg.current ?? (await getRegistration()))?.pushManager.getSubscription();
-            if (!sub) { setError("Turn notifications on first."); return false; }
-            const res = await sendTestPushAction(sub.endpoint);
-            if (!res.ok) setError(res.error ?? "The test couldn't be sent.");
-            return res.ok;
-        } finally {
-            setBusy(false);
-        }
-    }, []);
 
-    return { state, topics, busy, error, enable, disable, setTopics, sendTest };
+    return { state, topics, busy, error, enable, disable, setTopics };
 }

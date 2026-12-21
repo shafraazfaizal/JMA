@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint --max-warnings=0",
     "typecheck": "tsc --noEmit",
-    "check": "npm run lint && npm run typecheck && npm run build"
+    "check": "npm run lint && npm run typecheck && npm run build",
+    "test:app-mode": "node scripts/test-app-mode.mjs"
   },
   "dependencies": {
     "@react-pdf/renderer": "^4.5.1",
@@ -41,6 +42,7 @@
     "@types/web-push": "^3.6.4",
     "eslint": "^9",
     "eslint-config-next": "16.5.3",
+    "playwright": "1.63.0",
     "serwist": "^9.6.0",
     "tailwindcss": "^4",
     "typescript": "^5"

@@ -1,4 +1,6 @@
 # CI — runs on every pull request into dev or main, and on every push to them.
+# Steps: lint (zero warnings) → type check → production build → website/app
+# layout test in a real browser.
 # A PR can only be merged when the "CI / checks" job is green
 # (once branch protection is switched on in GitHub settings).
 #
@@ -26,7 +28,7 @@ jobs:
   checks:
     name: checks
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
 
     env:
       NEXT_TELEMETRY_DISABLED: "1"
@@ -58,3 +60,18 @@ jobs:
 
       - name: Production build
         run: npm run build
+
+      # Website vs installed-app layout: checks desktop (normal + full screen),
+      # iPhone, iPad, Android and the installed apps against the real build.
+      # Added after Dec 2026, when desktop full-screen showed the app layout.
+      - name: Cache Playwright browser
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+
+      - name: Install browser for the layout test
+        run: npx playwright install --with-deps chromium
+
+      - name: Website / app layout test
+        run: npm run test:app-mode
