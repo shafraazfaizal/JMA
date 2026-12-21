@@ -1,6 +1,8 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { after } from "next/server";
+import { announceCampaign } from "@/lib/push/announce";
 import { redirect } from "next/navigation";
 import {
     createCampaign,
@@ -29,7 +31,10 @@ export async function createCampaignAction(formData: FormData) {
         image_url: (formData.get("image_url") as string) || null,
     };
 
-    await createCampaign(input);
+    const created = await createCampaign(input);
+
+    // "Notify app users" ticked → send after the response (never slows or breaks the save)
+    if (formData.get("notify") === "on" && created) after(() => announceCampaign(created));
 
     // Refresh cached data on every page that shows campaigns
     revalidatePath("/campaigns");

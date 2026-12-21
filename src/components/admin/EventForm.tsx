@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import NotifyAppUsers from "@/components/admin/NotifyAppUsers";
 import { useRouter } from "next/navigation";
 import { Upload, X, Loader2, Save } from "lucide-react";
 import { uploadMedia } from "@/lib/supabase/storage";
@@ -181,6 +182,8 @@ export default function EventForm({ event }: { event?: DBEvent }) {
                     {uploadError && <AdminFieldHint>{uploadError}</AdminFieldHint>}
                     <AdminFieldHint>If left empty, a teal gradient placeholder is shown instead.</AdminFieldHint>
                 </div>
+
+                {!isEdit && <NotifyAppUsers topic="events" />}
 
                 {/* Actions */}
                 <div style={{ display: "flex", gap: "0.75rem", paddingTop: "0.5rem", borderTop: "1px solid #F3F4F6" }}>

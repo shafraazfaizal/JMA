@@ -11,7 +11,7 @@ import {
     removePhotoFromAlbumAction,
     setAlbumCoverAction,
 } from "@/app/admin/gallery/actions";
-import { getYouTubeThumbnail, getYouTubeWatchUrl } from "@/lib/admin/gallery-utils";
+import { getYouTubeWatchUrl } from "@/lib/admin/gallery-utils";
 import {
     adminInputStyle, AdminFieldLabel, AdminFieldHint,
     onFocusBorder, onBlurBorder,

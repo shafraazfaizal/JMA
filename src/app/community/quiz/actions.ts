@@ -177,7 +177,6 @@ export async function sendQuizLinkAction(
       return { success: true, sent: 0 };
     }
 
-    const session = (await import("@/lib/admin/quiz")).getAllQuizSessions;
     // Get session details for the email
     const { createClient } = await import("@/lib/supabase/server");
     const supabase = await createClient();

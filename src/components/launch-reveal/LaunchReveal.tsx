@@ -13,7 +13,7 @@ function AnimatedNumber({ value, duration = 2 }: { value: number; duration?: num
         const controls = animate(count, value, { duration, ease: "easeOut" });
         const unsub = rounded.on("change", setDisplay);
         return () => { controls.stop(); unsub(); };
-    }, [value]);
+    }, [count, rounded, value, duration]);
 
     return <span>{display}</span>;
 }

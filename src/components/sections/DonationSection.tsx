@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Shield, ChevronDown } from "lucide-react";
+import { Shield } from "lucide-react";
 import { donationAmounts, impactEquivalents } from "@/data/site";
 import { formatCurrency, calculateGiftAid } from "@/lib/utils";
 

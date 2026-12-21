@@ -247,6 +247,7 @@ export function KHApplicationPDF({
                 <View style={s.sigSide}>
                     <View style={s.sigBox}>
                         {signatureDataUrl ? (
+                            // eslint-disable-next-line jsx-a11y/alt-text -- react-pdf <Image> renders into a PDF and has no alt prop
                             <Image src={signatureDataUrl} style={s.sigImage} />
                         ) : null}
                     </View>

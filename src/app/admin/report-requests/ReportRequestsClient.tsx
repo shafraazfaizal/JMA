@@ -41,11 +41,6 @@ function formatDateTime(iso: string) {
     return `${date} at ${time}`;
 }
 
-function formatDate(iso: string) {
-    return new Date(iso).toLocaleDateString("en-GB", {
-        day: "numeric", month: "short", year: "numeric",
-    });
-}
 
 function RequestCard({ req }: { req: ReportRequest }) {
     const [expanded, setExpanded] = useState(false);

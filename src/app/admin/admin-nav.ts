@@ -1,12 +1,13 @@
 // The admin menu — shared by the desktop sidebar and the phone/app menu.
 import {
-    LayoutDashboard, HandCoins, Megaphone, Flag, Newspaper, PenSquare, Calendar, TrendingUp,
+    LayoutDashboard, HandCoins, BellRing, Megaphone, Flag, Newspaper, PenSquare, Calendar, TrendingUp,
     Image as ImageIcon, ClipboardList, Mail, FileText, Star, Brain,
 } from "lucide-react";
 
 export const navItems: { href: string; label: string; icon: typeof LayoutDashboard; exact?: boolean }[] = [
     { href: "/admin", label: "Dashboard", icon: LayoutDashboard, exact: true },
     { href: "/admin/donations", label: "Donations", icon: HandCoins },
+    { href: "/admin/notifications", label: "Notifications", icon: BellRing },
     { href: "/admin/announcements", label: "Announcements", icon: Megaphone },
     { href: "/admin/campaigns", label: "Campaigns", icon: Flag },
     { href: "/admin/news", label: "News & Newsletter", icon: Newspaper },
