@@ -5,7 +5,7 @@
 
 import { createServiceRoleClient } from "@/lib/supabase/service";
 import { getIpHash, isRateLimited } from "@/lib/spam-guard";
-import { isAllowedPushEndpoint, isPushConfigured, sendPushToEndpoint } from "./server";
+import { isAllowedPushEndpoint, isPushConfigured } from "./server";
 import { isPushTopic, type PushTopic } from "./topics";
 
 type SubscriptionJSON = { endpoint?: unknown; keys?: { p256dh?: unknown; auth?: unknown } };
@@ -64,16 +64,3 @@ export async function getPushTopicsAction(endpoint: string): Promise<PushTopic[]
     return data ? (data.topics as string[]).filter(isPushTopic) : null;
 }
 
-export async function sendTestPushAction(endpoint: string): Promise<{ ok: boolean; error?: string }> {
-    if (typeof endpoint !== "string" || !isAllowedPushEndpoint(endpoint)) return { ok: false, error: "Turn notifications on first." };
-    if (await isRateLimited("push-test", await getIpHash("push-test"), 5, 60 * 60 * 1000)) {
-        return { ok: false, error: "You've sent a few tests already — try again in a while." };
-    }
-    const ok = await sendPushToEndpoint(
-        endpoint,
-        "You're all set ✓",
-        "JazakAllah Khair — you'll now hear about new campaigns, events and news from JMA UK.",
-        "/notifications",
-    );
-    return ok ? { ok: true } : { ok: false, error: "The test couldn't be delivered. Try turning notifications off and on again." };
-}

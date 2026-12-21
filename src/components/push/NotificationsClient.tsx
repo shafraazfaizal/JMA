@@ -1,7 +1,6 @@
 "use client";
 
-import { useState } from "react";
-import { BellRing, BellOff, Share, PlusSquare, Smartphone, Send, Check, Loader2, Settings } from "lucide-react";
+import { BellRing, BellOff, Share, PlusSquare, Smartphone, Loader2, Settings } from "lucide-react";
 import { usePush } from "@/lib/push/use-push";
 import { PUSH_TOPICS, type PushTopic } from "@/lib/push/topics";
 import Switch from "./Switch";
@@ -13,7 +12,6 @@ const card: React.CSSProperties = {
 
 export default function NotificationsClient() {
     const push = usePush();
-    const [tested, setTested] = useState(false);
     const on = push.state === "on";
 
     const toggleTopic = (id: PushTopic, value: boolean) => {
@@ -93,7 +91,7 @@ export default function NotificationsClient() {
                                 </p>
                             </div>
                             <Switch label="Push notifications" checked={on} disabled={push.busy}
-                                onChange={(v) => { setTested(false); void (v ? push.enable(push.topics.length ? push.topics : undefined) : push.disable()); }} />
+                                onChange={(v) => { void (v ? push.enable(push.topics.length ? push.topics : undefined) : push.disable()); }} />
                         </div>
 
                         {/* Topics */}
@@ -109,17 +107,6 @@ export default function NotificationsClient() {
                                 </div>
                             ))}
                         </div>
-
-                        {on && (
-                            <button type="button" disabled={push.busy || tested} onClick={async () => { if (await push.sendTest()) setTested(true); }}
-                                style={{
-                                    display: "inline-flex", alignItems: "center", justifyContent: "center", gap: "0.5rem", minHeight: 48,
-                                    borderRadius: "0.5rem", border: "1px solid #D1D5DB", backgroundColor: "#ffffff", color: tested ? "#15803D" : "#073D47",
-                                    fontFamily: "var(--font-inter)", fontWeight: 600, fontSize: "0.9375rem", cursor: push.busy ? "wait" : "pointer",
-                                }}>
-                                {tested ? <><Check size={17} aria-hidden="true" /> Test sent — check your notifications</> : <><Send size={16} aria-hidden="true" /> Send me a test notification</>}
-                            </button>
-                        )}
                     </>
                 )}
 
