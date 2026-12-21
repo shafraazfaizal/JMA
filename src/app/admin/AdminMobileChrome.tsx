@@ -62,10 +62,6 @@ export default function AdminMobileChrome({ pathname, pendingDonations, onLogout
         fontFamily: "var(--font-inter)", fontWeight: active ? 700 : 600, fontSize: "0.65625rem",
         transition: "color 160ms ease", WebkitTapHighlightColor: "transparent",
     });
-    const pill = (
-        <motion.span layoutId="jma-admin-tab-pill" aria-hidden="true" className="jma-tab-pill"
-            transition={reduceMotion ? { duration: 0 } : { type: "spring", stiffness: 520, damping: 38, mass: 0.8 }} />
-    );
     const badge = pendingDonations > 0 && (
         <span aria-hidden="true" style={{
             position: "absolute", top: -6, right: -10, minWidth: 18, height: 18, padding: "0 5px", borderRadius: 9999,
@@ -113,9 +109,8 @@ export default function AdminMobileChrome({ pathname, pendingDonations, onLogout
                         return (
                             <Link key={tab.href} href={tab.href} className="app-press" aria-current={active ? "page" : undefined} style={tabStyle(active)}
                                 onClick={() => { setMenuOpen(false); if (tab.href !== pathname) setPending({ href: tab.href, from: pathname }); }}>
-                                {active && pill}
-                                <span style={{ position: "relative", display: "flex" }}>
-                                    <Icon size={22} strokeWidth={active ? 2.35 : 1.9} aria-hidden="true" />
+                                                                <span style={{ position: "relative", display: "flex" }}>
+                                    <Icon size={22} strokeWidth={active ? 2.4 : 1.8} aria-hidden="true" className={active ? "jma-tab-icon jma-tab-icon--active" : "jma-tab-icon"} />
                                     {tab.href === "/admin/donations" && badge}
                                 </span>
                                 <span style={{ position: "relative" }}>{tab.label}</span>
@@ -124,8 +119,7 @@ export default function AdminMobileChrome({ pathname, pendingDonations, onLogout
                         );
                     })}
                     <button type="button" onClick={() => setMenuOpen((o) => !o)} className="app-press" aria-expanded={menuOpen} aria-haspopup="dialog" style={tabStyle(activeKey === "menu")}>
-                        {activeKey === "menu" && pill}
-                        <LayoutGrid size={22} strokeWidth={activeKey === "menu" ? 2.35 : 1.9} aria-hidden="true" style={{ position: "relative" }} />
+                                                <LayoutGrid size={22} strokeWidth={activeKey === "menu" ? 2.4 : 1.8} aria-hidden="true" className={activeKey === "menu" ? "jma-tab-icon jma-tab-icon--active" : "jma-tab-icon"} />
                         <span style={{ position: "relative" }}>Menu</span>
                     </button>
                 </div>
