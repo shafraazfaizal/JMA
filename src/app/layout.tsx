@@ -14,15 +14,16 @@ export const viewport: Viewport = {
   viewportFit: "cover",
 };
 
-// Runs before first paint: marks <html data-standalone> when JMA is opened
-// from the Home Screen, so the app shell shows with no flicker.
-// Runs before first paint: marks <html data-standalone> when opened from the
-// Home Screen. Several signals, because iOS doesn't always report all of them:
-//  - display-mode: standalone / fullscreen (Android, desktop, newer iOS)
+// Runs before first paint: marks <html data-standalone> ONLY when opened as the
+// Home Screen app. Signals:
+//  - display-mode: standalone (Android, desktop installs, newer iOS)
 //  - navigator.standalone (iOS)
-//  - ?source=pwa from the manifest start_url, remembered for this app session
+//  - ?source=pwa from the manifest start_url — trusted only on touch devices,
+//    remembered for this app session.
+// NOT display-mode: fullscreen — a desktop browser in full-screen mode reports
+// that too, and would wrongly get the app layout.
 // StandaloneSync (client) re-checks after hydration and keeps it in place.
-const STANDALONE_SCRIPT = `try{var d=document.documentElement,s=window.sessionStorage;if(/[?&]source=pwa(&|$)/.test(location.search)){s.setItem("jma-app","1")}if(window.matchMedia("(display-mode: standalone)").matches||window.matchMedia("(display-mode: fullscreen)").matches||window.navigator.standalone===true||s.getItem("jma-app")==="1"){d.setAttribute("data-standalone","")}}catch(e){}`;
+const STANDALONE_SCRIPT = `try{var d=document.documentElement,s=window.sessionStorage,t=navigator.maxTouchPoints>0;if(!t){s.removeItem("jma-app")}else if(/[?&]source=pwa(&|$)/.test(location.search)){s.setItem("jma-app","1")}if(window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone===true||(t&&s.getItem("jma-app")==="1")){d.setAttribute("data-standalone","")}}catch(e){}`;
 
 export const metadata: Metadata = {
   title: {
