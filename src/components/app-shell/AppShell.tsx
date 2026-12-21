@@ -7,6 +7,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import PushPrompt from "@/components/push/PushPrompt";
 import { usePathname, useRouter } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
@@ -31,6 +32,7 @@ export default function AppShell() {
             <div className="app-only" aria-hidden="true" style={{ display: "block", height: "calc(84px + env(safe-area-inset-bottom, 0px))" }} />
             <AppTabBar pathname={pathname} moreOpen={moreOpen} onMore={() => setMoreOpen((o) => !o)} />
             <MoreSheet open={moreOpen} onClose={() => setMoreOpen(false)} pathname={pathname} />
+            <PushPrompt pathname={pathname} />
         </>
     );
 }

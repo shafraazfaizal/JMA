@@ -2,8 +2,13 @@
 
 import Link from "next/link";
 import {
-    ArrowLeft, Users, Clock, AlertTriangle,
-    CheckCircle, ArrowRight, Share2, Calendar,
+    ArrowLeft,
+    Users,
+    AlertTriangle,
+    CheckCircle,
+    ArrowRight,
+    Share2,
+    Calendar,
     Image as ImageIcon,
 } from "lucide-react";
 import { formatCurrency, calcProgress } from "@/lib/utils";

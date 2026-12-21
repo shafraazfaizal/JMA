@@ -49,6 +49,7 @@ export const MORE_GROUPS: MoreGroup[] = [
             { href: "/news", label: "News & Newsletter" },
             { href: "/blog", label: "Blog" },
             { href: "/newsletter", label: "Subscribe" },
+            { href: "/notifications", label: "Notifications" },
         ],
     },
     {

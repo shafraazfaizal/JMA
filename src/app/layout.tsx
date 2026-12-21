@@ -84,6 +84,10 @@ export default function RootLayout({
           href="https://fonts.gstatic.com"
           crossOrigin="anonymous"
         />
+        {/* Fonts stay as a <link> by design (project rule: no next/font). This lint
+            rule targets the old pages/_document setup; in the App Router the root
+            layout is shared by every page, so the fonts load site-wide. */}
+        {/* eslint-disable-next-line @next/next/no-page-custom-font */}
         <link
           href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=Noto+Serif+Display:ital,wght@0,400;0,600;1,400;1,600&display=swap"
           rel="stylesheet"

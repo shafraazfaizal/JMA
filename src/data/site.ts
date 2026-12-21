@@ -2,7 +2,7 @@
 // JMA SITE-WIDE DATA
 // ============================================
 
-import type { StatItem, DonorWallItem } from "@/types";
+import type { StatItem } from "@/types";
 
 export const siteConfig = {
   name: "Jaffna Muslim Association",
@@ -66,6 +66,7 @@ export const navLinks: NavItem[] = [
     label: "Community",
     items: [
       { label: "Prayer Times", href: "/prayer-times" },
+      { label: "Notifications", href: "/notifications" },
       { label: "Student Showcase", href: "/community/showcase" },
       { label: "Monthly Quiz", href: "/community/quiz" },
       { label: "Membership", href: "/membership" },

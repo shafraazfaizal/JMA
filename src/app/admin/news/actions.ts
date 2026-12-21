@@ -1,6 +1,8 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { after } from "next/server";
+import { announceArticle } from "@/lib/push/announce";
 import { redirect } from "next/navigation";
 import {
     createNewsArticle,
@@ -26,7 +28,10 @@ export async function createNewsArticleAction(formData: FormData) {
         published_at: (formData.get("published_at") as string) || new Date().toISOString(),
     };
 
-    await createNewsArticle(input);
+    const created = await createNewsArticle(input);
+
+    // "Notify app users" ticked → send after the response (never slows or breaks the save)
+    if (formData.get("notify") === "on" && created) after(() => announceArticle(created));
 
     revalidatePath("/news");
     revalidatePath("/");

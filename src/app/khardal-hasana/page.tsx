@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import dynamic from "next/dynamic";
-import Link from "next/link";
 import {
     ArrowRight, CheckCircle, Plus, Trash2,
     ChevronDown, Download, Users, User,
