@@ -95,7 +95,7 @@ function AppTopBar({ pathname }: { pathname: string }) {
 
 // ── Bottom tab bar — floating glass capsule ─────────────────────────────
 //
-// The gold-tinted pill slides to the tapped tab IMMEDIATELY (before the page
+// The tapped tab's icon lights up in gold IMMEDIATELY (before the page
 // has loaded), so every tap feels instant. "pending" remembers which tab was
 // tapped and on which page; once the URL changes it no longer matches and the
 // real route takes over — no effects needed.
@@ -103,7 +103,6 @@ function AppTopBar({ pathname }: { pathname: string }) {
 type Pending = { href: string; from: string } | null;
 
 function AppTabBar({ pathname, moreOpen, onMore }: { pathname: string; moreOpen: boolean; onMore: () => void }) {
-    const reduceMotion = useReducedMotion();
     const [pending, setPending] = useState<Pending>(null);
     const pendingHref = pending && pending.from === pathname ? pending.href : null;
 
@@ -120,14 +119,6 @@ function AppTabBar({ pathname, moreOpen, onMore }: { pathname: string; moreOpen:
         WebkitTapHighlightColor: "transparent",
     });
 
-    const pill = (
-        <motion.span
-            layoutId="jma-tab-pill"
-            aria-hidden="true"
-            className="jma-tab-pill"
-            transition={reduceMotion ? { duration: 0 } : { type: "spring", stiffness: 520, damping: 38, mass: 0.8 }}
-        />
-    );
 
     return (
         <nav className="app-only app-chrome jma-tabbar" aria-label="App">
@@ -144,15 +135,13 @@ function AppTabBar({ pathname, moreOpen, onMore }: { pathname: string; moreOpen:
                             style={tabStyle(active)}
                             onClick={() => { if (tab.href !== pathname) setPending({ href: tab.href, from: pathname }); }}
                         >
-                            {active && pill}
-                            <Icon size={22} strokeWidth={active ? 2.35 : 1.9} aria-hidden="true" style={{ position: "relative" }} />
+                                                        <Icon size={22} strokeWidth={active ? 2.4 : 1.8} aria-hidden="true" className={active ? "jma-tab-icon jma-tab-icon--active" : "jma-tab-icon"} />
                             <span style={{ position: "relative" }}>{tab.label}</span>
                         </Link>
                     );
                 })}
                 <button type="button" onClick={onMore} className="app-press" aria-expanded={moreOpen} aria-haspopup="dialog" style={tabStyle(activeKey === "more")}>
-                    {activeKey === "more" && pill}
-                    <LayoutGrid size={22} strokeWidth={activeKey === "more" ? 2.35 : 1.9} aria-hidden="true" style={{ position: "relative" }} />
+                                        <LayoutGrid size={22} strokeWidth={activeKey === "more" ? 2.4 : 1.8} aria-hidden="true" className={activeKey === "more" ? "jma-tab-icon jma-tab-icon--active" : "jma-tab-icon"} />
                     <span style={{ position: "relative" }}>More</span>
                 </button>
             </div>
