@@ -1,6 +1,6 @@
 import { createClient } from "@/lib/supabase/server";
 import { createPublicClient } from "@/lib/supabase/public";
-import type { DBGalleryAlbum, DBGalleryAlbumPhoto, GalleryAlbumWithPhotos } from "@/types/gallery-database";
+import type { DBGalleryAlbum, GalleryAlbumWithPhotos } from "@/types/gallery-database";
 
 export { extractYouTubeId, getYouTubeThumbnail, getYouTubeEmbedUrl, getYouTubeWatchUrl } from "@/lib/admin/gallery-utils";
 

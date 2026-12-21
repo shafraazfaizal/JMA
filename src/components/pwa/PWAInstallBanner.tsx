@@ -117,6 +117,7 @@ export default function PWAInstallBanner() {
 
                 {/* Header row */}
                 <div style={{ display: "flex", alignItems: "center", gap: "0.875rem", marginBottom: "1rem" }}>
+                    {/* eslint-disable-next-line @next/next/no-img-element -- tiny static app icon, no optimisation needed */}
                     <img
                         src="/icons/icon-192.png"
                         alt="JMA UK"

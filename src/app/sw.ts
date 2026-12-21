@@ -76,4 +76,50 @@ self.addEventListener("activate", (event) => {
     );
 });
 
+// ── Push notifications ──────────────────────────────────────────────────
+// Payload sent by src/lib/push/server.ts: { title, body, url, tag }
+
+self.addEventListener("push", (event) => {
+    let data: { title?: string; body?: string; url?: string; tag?: string } = {};
+    try {
+        data = event.data?.json() ?? {};
+    } catch {
+        data = { body: event.data?.text() };
+    }
+    event.waitUntil(
+        self.registration.showNotification(data.title || "JMA UK", {
+            body: data.body || "",
+            icon: "/icons/icon-192.png",
+            badge: "/icons/badge-96.png",
+            tag: data.tag,
+            lang: "en-GB",
+            data: { url: data.url || "/" },
+        }),
+    );
+});
+
+self.addEventListener("notificationclick", (event) => {
+    event.notification.close();
+    const raw = (event.notification.data as { url?: string } | null)?.url || "/";
+    let target = new URL(raw, self.location.origin);
+    if (target.origin !== self.location.origin) target = new URL("/", self.location.origin);
+
+    event.waitUntil(
+        (async () => {
+            const windows = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
+            const open = windows.find((w) => new URL(w.url).origin === self.location.origin);
+            if (open) {
+                await open.focus();
+                try {
+                    await open.navigate(target.href);
+                    return;
+                } catch {
+                    // navigate() can fail for pages this worker doesn't control — fall through.
+                }
+            }
+            await self.clients.openWindow(target.href);
+        })(),
+    );
+});
+
 serwist.addEventListeners();

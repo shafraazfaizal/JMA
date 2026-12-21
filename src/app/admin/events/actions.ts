@@ -1,6 +1,8 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { after } from "next/server";
+import { announceEvent } from "@/lib/push/announce";
 import { redirect } from "next/navigation";
 import {
     createEvent,
@@ -25,7 +27,10 @@ export async function createEventAction(formData: FormData) {
         image_url: (formData.get("image_url") as string) || null,
     };
 
-    await createEvent(input);
+    const created = await createEvent(input);
+
+    // "Notify app users" ticked → send after the response (never slows or breaks the save)
+    if (formData.get("notify") === "on" && created) after(() => announceEvent(created));
 
     revalidatePath("/events");
     revalidatePath("/");

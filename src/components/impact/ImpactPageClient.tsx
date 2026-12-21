@@ -258,7 +258,7 @@ export default function ImpactPageClient({ stories, highlights, projectCategorie
                     </div>
 
                     <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: "1.5rem" }} className="stats-grid">
-                        {impactStats.map(({ icon, value, numericValue, suffix, label }) => {
+                        {impactStats.map(({ icon, numericValue, suffix, label }) => {
                             const Icon = iconMap[icon] ?? PoundSterling;
                             const format = numericValue >= 1000;
                             const prefix = icon === "PoundSterling" ? "£" : "";
