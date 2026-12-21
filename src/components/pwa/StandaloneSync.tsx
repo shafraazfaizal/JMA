@@ -11,9 +11,10 @@ function isStandalone(): boolean {
     try {
         return (
             window.matchMedia("(display-mode: standalone)").matches ||
-            window.matchMedia("(display-mode: fullscreen)").matches ||
             (navigator as Navigator & { standalone?: boolean }).standalone === true ||
-            window.sessionStorage.getItem("jma-app") === "1"
+            (navigator.maxTouchPoints > 0 && window.sessionStorage.getItem("jma-app") === "1")
+            // Deliberately not "display-mode: fullscreen": desktop browsers in
+            // full-screen mode report it, and must keep the website layout.
         );
     } catch {
         return false;
